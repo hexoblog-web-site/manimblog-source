@@ -49,3 +49,9 @@ _multiconfig.yml
 .deploy_git/
 _deploy_build.log
 _deploy_push.log
+
+# 调试 / 部署 / 备份产物（不属站点源码）
+.tmp_side/
+.tmp_deploy/
+backups/
+edgeprof*/
