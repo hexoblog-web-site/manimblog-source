@@ -1,0 +1,175 @@
+[
+ {
+  "id": "e1",
+  "title": "Cursor 9 秒删库",
+  "dt": "20261206111000",
+  "need": 3,
+  "must": [
+   "删库",
+   "pocketos",
+   "cursor"
+  ],
+  "queries": [
+   "Cursor 删除生产数据库 PocketOS",
+   "AI 智能体 9 秒删库 认罪书",
+   "Cursor AI Agent 删库 事故"
+  ]
+ },
+ {
+  "id": "e2",
+  "title": "Claude Code 源码泄露 + DMCA 误伤",
+  "dt": "20261206110900",
+  "need": 3,
+  "must": [
+   "claude code",
+   "源码泄露",
+   "dmca",
+   "anthropic"
+  ],
+  "queries": [
+   "Claude Code 源码泄露 51万行",
+   "Anthropic DMCA 误删 GitHub 仓库",
+   "Claude Code source map 泄露"
+  ]
+ },
+ {
+  "id": "e3",
+  "title": "GPT-5.5 哥布林癖",
+  "dt": "20261206110800",
+  "need": 3,
+  "must": [
+   "哥布林",
+   "goblin",
+   "codex",
+   "gpt-5.5"
+  ],
+  "queries": [
+   "GPT-5.5 哥布林 模式",
+   "OpenAI 哥布林 提示词 Codex",
+   "goblin codex openai"
+  ]
+ },
+ {
+  "id": "e4",
+  "title": "AI 养龙虾割韭菜",
+  "dt": "20261206110700",
+  "need": 3,
+  "must": [
+   "openclaw",
+   "养虾",
+   "龙虾",
+   "装机",
+   "割韭菜"
+  ],
+  "queries": [
+   "OpenClaw AI 养龙虾 上门安装",
+   "AI 装机 割韭菜 收费",
+   "OpenClaw 一键部署 教程 收费"
+  ]
+ },
+ {
+  "id": "e5",
+  "title": "对齐总监被 AI 背刺",
+  "dt": "20261206110600",
+  "need": 3,
+  "must": [
+   "openclaw",
+   "邮箱",
+   "对齐",
+   "meta",
+   "summer"
+  ],
+  "queries": [
+   "Meta AI 对齐总监 邮箱 被删",
+   "OpenClaw 删除邮件 停手",
+   "AI agent deletes inbox alignment"
+  ]
+ },
+ {
+  "id": "e6",
+  "title": "Altman 感谢程序员被群嘲",
+  "dt": "20261206110500",
+  "need": 3,
+  "must": [
+   "altman",
+   "奥特曼",
+   "sam altman"
+  ],
+  "queries": [
+   "Sam Altman 感谢程序员 推文 群嘲",
+   "Altman 程序员 失业 挖煤 评论",
+   "openai altman developers thank you tweet"
+  ]
+ },
+ {
+  "id": "e7",
+  "title": "Cloudflare 全球宕机",
+  "dt": "20261206110400",
+  "need": 3,
+  "must": [
+   "cloudflare",
+   "宕机",
+   "故障",
+   "502",
+   "中断"
+  ],
+  "queries": [
+   "Cloudflare 全球宕机 2025年11月18日",
+   "Cloudflare outage 502 error page",
+   "Cloudflare 故障 复盘 bot management"
+  ]
+ },
+ {
+  "id": "e8",
+  "title": "Fortinet 7.5 万台裸奔",
+  "dt": "20261206110300",
+  "need": 3,
+  "must": [
+   "fortinet",
+   "fortibleed",
+   "fortigate",
+   "7.5万"
+  ],
+  "queries": [
+   "FortiBleed Fortinet 凭证泄露 7.5万",
+   "FortiGate 配置文件 泄露 攻击",
+   "Fortinet 防火墙 漏洞 凭证"
+  ]
+ },
+ {
+  "id": "e9",
+  "title": "GitHub 被 AI 提交压垮",
+  "dt": "20261206110200",
+  "need": 3,
+  "must": [
+   "github 崩溃",
+   "github 宕机",
+   "提交量",
+   "分流",
+   "github 可用性",
+   "github outage"
+  ],
+  "queries": [
+   "GitHub 提交量 AI 崩溃 分流 AWS",
+   "GitHub outage AI agents commits",
+   "GitHub 可用性 下降 2026"
+  ]
+ },
+ {
+  "id": "e10",
+  "title": "PHP php2shell",
+  "dt": "20261206110100",
+  "need": 3,
+  "must": [
+   "php2shell",
+   "109618",
+   "php 漏洞 2026",
+   "php 8.4 安全更新"
+  ],
+  "queries": [
+   "PHP 远程代码执行漏洞 php2shell",
+   "PHP CVE-2026-109618 修复",
+   "PHP 8.4 漏洞 升级"
+  ]
+ }
+]

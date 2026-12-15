@@ -1,0 +1,211 @@
+# Hexo Configuration
+## Docs: https://hexo.io/docs/configuration.html
+## Source: https://github.com/hexojs/hexo/
+
+# Site
+title: 'Manim边学边做'
+subtitle: ''
+description: 'Manim边学边做是一套 Manim 中文动画教程，用 Python 把数学画成动画。从环境搭建、Scene 与 Mobject、文字与 LaTeX 公式、updater 联动，到函数曲线、几何变换与三维相机，逐篇讲透一个具体问题；每篇配可运行的 Python 源码、演示视频和封面图，跟着做就能复现。'
+keywords: 'Manim,Manim教程,Manim中文教程,ManimCE,Manim边学边做,Python数学动画,数学可视化,数学动画制作,LaTeX公式动画,几何动画,函数图像动画,updater,Manim源码,Manim视频教程'
+author: '数学动画引擎'
+# 站点头像：此处的值优先于主题 _config.yml 的 avatar / author_card.avatar。
+# 全站只有这一处来源（导航、侧栏、文章页、中控台、SEO/JSON-LD 都读它）。
+avatar: /images/avatar.jpg
+# 站点标识：导航站名、明/暗站标、站点图标。
+# 全站唯一来源（导航、SEO、favicon 都读这里），主题 _config.yml 同名项只做兜底。
+logo:
+  text: ''                   # 导航站点名；留空用上面的 title
+  light: /images/logo.svg    # 亮色站标（导航左上角 27×27）
+  dark: ''                   # 暗色站标；留空沿用 light，有深色专用图时填路径
+favicon: /images/favicon.ico # 浏览器标签页图标
+language: 'zh-CN'
+timezone: 'Asia/Shanghai'
+
+# URL
+## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
+url: https://www.manimblog.cn
+permalink: articles/:abbrlink.html
+permalink_defaults:
+pretty_urls:
+  trailing_index: true # Set to false to remove trailing 'index.html' from permalinks
+  trailing_html: true # Set to false to remove trailing '.html' from permalinks
+
+# Directory
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+  - go.html
+  - 'uploads/index.html'
+  - 'uploads/*/index.html'
+
+# Writing
+new_post_name: :title.md # File name of new posts
+default_layout: post
+titlecase: false # Transform title into titlecase
+external_link:
+  enable: true # Open external links in new tab
+  field: site # Apply to the whole site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+highlight:
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+prismjs:
+  preprocess: true
+  line_number: true
+  tab_replace: ''
+
+# Home page setting
+# path: Root path for your blogs index page. (default = '')
+# per_page: Posts displayed per page. (0 = disable pagination)
+# order_by: Posts order. (Order by date descending by default)
+index_generator:
+  path: ''
+  per_page: 20
+  order_by: -date
+
+# Category & Tag
+default_category: uncategorized
+category_map:
+tag_map:
+
+# Metadata elements
+## https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta
+meta_generator: true
+
+# Date / Time format
+## Hexo uses Moment.js to parse and display date
+## You can customize the date format as defined in
+## http://momentjs.com/docs/#/displaying/format/
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+## updated_option supports 'mtime', 'date', 'empty'
+updated_option: 'mtime'
+
+# Pagination
+## Set per_page to 0 to disable pagination
+per_page: 20
+pagination_dir: page
+
+# Include / Exclude file(s)
+## include:/exclude: options only apply to the 'source/' folder
+include:
+exclude:
+ignore:
+
+# Extensions
+## Plugins: https://hexo.io/plugins/
+## Themes: https://hexo.io/themes/
+theme: mint
+
+# 网站博客的独立扩展插件
+
+## abbrlink config
+abbrlink:
+  alg: crc32      #support crc16(default) and crc32 进制
+  rep: hex        #support dec(default) and hex  算法
+  drafts: false   #(true)Process draft,(false)Do not process draft. false(default) 
+  ## Generate categories from directory-tree
+  ## depth: the max_depth of directory-tree you want to generate, should > 0
+  auto_category:
+     enable: true  #true(default)
+     depth:        #3(default)
+     over_write: true
+  auto_title: true #enable auto title, it can auto fill the title by path
+  auto_date: true #enable auto date, it can auto fill the date by time today
+
+## search config
+# 搜索
+# search
+# warning：开启前需要安装搜索插件
+# warning: You need to install the search plugin before turning it on
+search:
+  enable: true
+  type: local # 选择local
+  local:
+    preload: false
+    CDN:
+
+## sitemap config
+## generator-sitemap插件
+sitemap:
+    #path: sitemap.txt
+    path: sitemap.xml
+ 
+# hexo sitemap百度网站地图
+baidusitemap:
+    path: baidusitemap.xml
+
+#需要排除的域名 以及是否开启该插件
+# hexo-safego安全跳转插件
+# see https://blog.liushen.fun/posts/1dfd1f41/
+hexo_safego:
+  enable: true  # 是否启用 hexo-safego 插件
+  enable_base64_encode: true  # 是否启用 Base64 编码链接
+  enable_target_blank: true  # 是否在跳转链接中添加 target="_blank"
+  url_param_name: 'u'  # URL 参数名，用于生成跳转链接
+  html_file_name: 'go.html'  # 跳转页面文件名
+  ignore_attrs:  # 需要忽略的链接属性列表
+    - 'data-fancybox'
+  apply_containers:  # 容器 ID 列表，如果为空则匹配整个 body
+    - '#article-container'
+  domain_whitelist:  # 域名白名单列表，包含白名单中的域名的链接将被忽略
+    - 'www.laoblog.dpdns.org'
+  apply_pages:  # 生效页面路径列表，只有在这些页面上才会对链接进行处理
+    - '/articles/'
+  avatar: /img/64496e511b09c.jpg  # 头像图片链接
+  title: "老刘博客"  # 标题
+  subtitle: "安全中心"  # 副标题
+  darkmode: true  # 是否启用夜间模式
+  debug: false  # 是否启用调试模式，开启后会输出详细的调试信息
+
+deploy:
+  - type: git
+    repo: manimblog-server:/www/git/hexo.git
+    branch: main
+
+# robots文件配置 
+robotstxt: 
+   useragent: "*"
+   disallow: 
+     - /anzhiyu/ 
+     - /js/ 
+     - /css/ 
+     - /img/ 
+     - /medias/ 
+   allow: 
+     - / 
+     - /archives/ 
+     - /categories/ 
+     - /articles/ 
+     - /page/ 
+     - /tags/ 
+     - /about/ 
+ #  - 其他你想添加的页面 
+   sitemap: 
+     - /sitemap.xml 
+     - /baidusitemap.xml 
+     - /atom.xml
+
+# RSS源feed文件配置 
+feed:
+    type: atom
+    path: atom.xml
+    limit: 20
+    hub:
+    content:
+    content_limit:
+    content_limit_delim: ' '

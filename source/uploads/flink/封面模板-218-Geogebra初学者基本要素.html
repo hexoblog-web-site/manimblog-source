@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 78% 14%,#3a2f0c 0%,#2b2408 44%,#161204 100%);
+    color:#fff;position:relative}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#fbbf24,#f472b6 52%,#34d399 78%,#22d3ee)}
+  .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28}
+  .g1{width:560px;height:560px;background:#fbbf24;right:-140px;top:-180px}
+  .g2{width:460px;height:460px;background:#f472b6;right:360px;bottom:-210px}
+  .g3{width:360px;height:360px;background:#22d3ee;left:560px;top:620px;opacity:.14}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(251,191,36,.6);
+    color:#fde68a;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#fde68a;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#fbbf24}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#f0e4c0;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#fbbf24;flex:none;box-shadow:0 0 0 6px rgba(251,191,36,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(20,16,4,.86);border:1px solid rgba(230,190,90,.28);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 24px;gap:11px;border-bottom:1px solid rgba(230,190,90,.28)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#fde68a;font-size:22px;font-family:Consolas,monospace}
+  .stage{height:380px;position:relative;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 70%)}
+  .chip{align-self:flex-start;background:rgba(251,191,36,.12);border:1px solid rgba(230,190,90,.28);color:#fde68a;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(230,190,90,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#fcd34d}
+  .foot .s1 b{color:#fff7e0}
+  .foot .s2{font-size:22px;color:#a88c4a;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">GEOGEBRA · 入门基础</span>
+      <div class="kicker">八大要素 · 一次认清</div>
+      <h1>初学者要掌握的<span class="l2">几个基本要素</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>滑动条 + 文本框</b>：改变量、显示数据，动画的基础</span></div>
+<div><span class="dot"></span><span><b>图片 + 按钮 + 复选框</b>：搭场景、写脚本、控显隐</span></div>
+<div><span class="dot"></span><span><b>输入栏 + 视图 + 对象列表</b>：下指令、调视角、管对象</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>geogebra-basics.ggb</span></div>
+        <div class="stage">
+<svg width="100%" height="100%" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet">
+<rect x="30" y="30" width="500" height="320" rx="10" fill="rgba(255,255,255,.03)" stroke="rgba(230,190,90,.35)" stroke-width="2"/>
+<rect x="30" y="30" width="500" height="40" rx="10" fill="rgba(251,191,36,.14)"/>
+<text x="46" y="57" fill="#fde68a" font-size="18">视图</text><text x="130" y="57" fill="#fde68a" font-size="18">工具</text><text x="220" y="57" fill="#fde68a" font-size="18">输入</text>
+<line x1="250" y1="70" x2="250" y2="350" stroke="rgba(230,190,90,.25)" stroke-width="2"/>
+<text x="42" y="100" fill="#fcd34d" font-size="17">对象列表</text>
+<rect x="42" y="110" width="186" height="30" rx="6" fill="rgba(251,191,36,.1)"/><text x="52" y="131" fill="#fff7e0" font-size="17">a = 2   滑动条</text>
+<rect x="42" y="148" width="186" height="30" rx="6" fill="rgba(251,191,36,.1)"/><text x="52" y="169" fill="#fff7e0" font-size="17">f(x)=a·sin(x)</text>
+<rect x="42" y="186" width="186" height="30" rx="6" fill="rgba(251,191,36,.1)"/><text x="52" y="207" fill="#fff7e0" font-size="17">c: 显示 ✔</text>
+<line x1="270" y1="330" x2="512" y2="330" stroke="#fbbf24" stroke-width="2"/>
+<line x1="320" y1="100" x2="320" y2="345" stroke="#fbbf24" stroke-width="2"/>
+<path d="M330 260 Q380 150 430 260 T512 260" fill="none" stroke="#fbbf24" stroke-width="3"/>
+<circle cx="400" cy="205" r="9" fill="#f472b6"/>
+<rect x="270" y="300" width="180" height="10" rx="5" fill="rgba(255,255,255,.14)"/><rect x="270" y="300" width="110" height="10" rx="5" fill="#fbbf24"/>
+</svg>
+        </div>
+      </div>
+      <div class="chip">✓ 八个要素，拼出完整的动态几何工作台</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">GeoGebra · <b>从认清界面开始上手</b></div>
+    <div class="s2">BASICS · 218</div>
+  </div>
+</body>
+</html>

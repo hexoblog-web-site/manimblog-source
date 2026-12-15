@@ -1,0 +1,58 @@
+# 依赖与构建产物
+node_modules/
+public/
+db.json
+
+# 本地缓存 / 备份 / 临时文件
+.mint-cache/
+.backup-css/
+.backup-posts/
+.css-backup/
+.cover-backup/
+.workbuddy/
+*.bak
+*.before-*
+.m1.png
+.m2.png
+.t1.png
+.vw.out
+.vw.png
+m2.png
+.viminfo
+
+# 参考主题（本地对照用，不属于本站源码）
+themes/butterfly/
+themes/anzhiyu/
+
+# 重命名 / 取图等一次性工作目录
+.rename-backup/
+.icon-work/
+__pycache__/
+
+# 环境变量（可能含密钥）
+.env
+.env.*
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 内容替换期的备份目录（本地留存，不入库）
+source/_posts1/
+source/_posts_bak_*/
+source/_uploads_bak_*/
+source/uploads/_bak/
+_multiconfig.yml
+
+# 部署产物与日志
+.deploy_git/
+_deploy_build.log
+_deploy_push.log
+
+# 调试 / 部署 / 备份产物（不属站点源码）
+.tmp_side/
+.tmp_deploy/
+backups/
+edgeprof*/
+.deploy_git.bak-*/

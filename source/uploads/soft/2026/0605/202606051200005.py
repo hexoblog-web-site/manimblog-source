@@ -1,0 +1,37 @@
+# -*- coding: utf-8 -*-
+# 由 docs 文章代码块自动整理：补全导入 / 修复语法 / 包装 Scene，可独立运行。
+# 渲染命令：manim -qh -r 1920,1080 --fps 60 <本文件> BgFade
+
+from manim import *
+import numpy as np
+def head(cn, en):
+    t = Text(cn, font="STLiti", font_size=27).to_edge(UP)
+    s = Text(en, font="Consolas", font_size=20, color=YELLOW).next_to(t, DOWN, buff=0.10)
+    return VGroup(t, s)
+def foot(cn):
+    return Text(cn, font="STLiti", font_size=20, color=YELLOW).to_edge(DOWN)
+def bg_image(h=60, w=100, mode=0):
+    a = np.zeros((h, w, 4), dtype=np.uint8)
+    a[:, :, 3] = 255
+    if mode == 0:
+        a[:, :, 0] = np.linspace(10, 90, w, dtype=np.uint8)[None, :]
+        a[:, :, 2] = np.linspace(60, 160, w, dtype=np.uint8)[None, :]
+    elif mode == 1:
+        a[:, :, 1] = np.linspace(20, 110, h, dtype=np.uint8)[:, None]
+        a[:, :, 2] = np.linspace(40, 130, h, dtype=np.uint8)[:, None]
+    else:
+        a[:, :, 0] = 120
+        a[:, :, 1] = 70
+        a[:, :, 2] = np.linspace(30, 140, w, dtype=np.uint8)[None, :]
+    return ImageMobject(a)
+class BgFade(Scene):
+    def construct(self):
+        bg = bg_image(mode=1).scale_to_fit_width(config.frame_width).scale_to_fit_height(config.frame_height)
+        bg.set_opacity(0.32)
+        self.add(bg)
+        self.add(head("背景图：降低透明度避免抢戏", "set_opacity"))
+        formula = MathTex(r"e^{i\pi}+1=0", color=WHITE).scale(1.6)
+        self.play(Write(formula), run_time=2.4)
+        self.play(formula.animate.set_color(YELLOW), run_time=1.2)
+        self.play(FadeIn(foot("半透明背景 + 高对比前景，公式就不会被淹没")), run_time=0.4)
+        self.wait(1.6)

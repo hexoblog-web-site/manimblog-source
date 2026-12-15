@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 15% 10%,#1b1740 0%,#151a38 45%,#0c0d1c 100%);
+    color:#fff;position:relative;
+  }
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;
+    background:linear-gradient(180deg,#8b7bff,#425aef 55%,#ff9a6b)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.26}
+  .g1{width:520px;height:520px;background:#8b7bff;right:-120px;top:-160px}
+  .g2{width:420px;height:420px;background:#ff9a6b;right:260px;bottom:-180px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(139,123,255,.6);
+    color:#c7bfff;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#a8b0dc;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:96px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#8b7bff}
+  h1 .l2{display:block;font-size:84px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:31px;line-height:1.4;color:#d7def5;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#8b7bff;flex:none;
+    box-shadow:0 0 0 6px rgba(139,123,255,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(16,16,38,.82);border:1px solid rgba(150,140,220,.28);
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;
+    padding:0 24px;gap:11px;border-bottom:1px solid rgba(150,140,220,.2)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#9fa8d8;font-size:22px;font-family:Consolas,monospace}
+  .card .formula{padding:26px 30px 10px;font-family:Consolas,monospace;font-size:30px;color:#fff;text-align:center}
+  .card .formula .x{color:#8b7bff}.card .formula .y{color:#ff9a6b}
+  .quad{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr;
+    gap:58px;padding:14px 30px 26px;height:380px}
+  .quad div{border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-family:Consolas,monospace;font-size:25px;font-weight:700;text-align:center}
+  .quad .a{background:rgba(139,123,255,.16);border:2px solid #8b7bff;color:#cfc7ff}
+  .quad .b{background:rgba(94,224,192,.14);border:2px solid #5ee0c0;color:#b0f0dc}
+  .quad .c{background:rgba(255,154,107,.14);border:2px solid #ff9a6b;color:#ffc4aa}
+  .chip{align-self:flex-start;background:rgba(139,123,255,.12);border:1px solid rgba(139,123,255,.4);
+    color:#c7bfff;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;
+    align-items:center;border-top:1px solid rgba(160,150,220,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#b0a8dc}
+  .foot .s1 b{color:#e8e4ff}
+  .foot .s2{font-size:22px;color:#7b72a5;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 坐标与绘图</span>
+      <div class="kicker">SymPy × Manim · 可视化</div>
+      <h1>导数切线<span class="l2">怎么<span class="hl">动态演示</span></span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>割线逼近切线</b>，让动点 Q 沿曲线无限靠近固定点 P，亲眼看见斜率的极限</span></div>
+        <div><span class="dot"></span><span><b>diff 求导 + limit 验证</b>，把 f′(1) 的精确值交给 SymPy，不再手动展开化简</span></div>
+        <div><span class="dot"></span><span><b>ValueTracker 驱动</b>，h 实时变小，割线每帧重算，动画平滑又精准</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>tangent.py</span></div>
+        <div class="formula"><span class="x">f′(1)</span> = lim <span class="y">(f(1+h)−f(1))/h</span> = 1</div>
+        <div class="quad">
+          <div class="a">diff(f, x) → 导函数</div>
+          <div class="b">limit(slope, h, 0) = 1</div>
+          <div class="c">ValueTracker: h → 0.18</div>
+        </div>
+      </div>
+      <div class="chip">✓ 割线收敛到切线，斜率收敛到导数值</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>导数的几何直观</b></div>
+    <div class="s2">DIFFERENTIATE &amp; DRAW · 248</div>
+  </div>
+</body>
+</html>

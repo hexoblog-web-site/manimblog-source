@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 78% 14%,#4a2a12 0%,#38200e 44%,#1d1006 100%);
+    color:#fff;position:relative}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#fb923c,#fbbf24 52%,#34d399 78%,#22d3ee)}
+  .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28}
+  .g1{width:560px;height:560px;background:#fb923c;right:-140px;top:-180px}
+  .g2{width:460px;height:460px;background:#fbbf24;right:360px;bottom:-210px}
+  .g3{width:360px;height:360px;background:#22d3ee;left:560px;top:620px;opacity:.14}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(251,146,60,.6);
+    color:#fed7aa;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#fed7aa;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#fb923c}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#f2dfcb;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#fb923c;flex:none;box-shadow:0 0 0 6px rgba(251,146,60,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(22,12,4,.86);border:1px solid rgba(240,160,90,.28);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 24px;gap:11px;border-bottom:1px solid rgba(240,160,90,.28)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#fed7aa;font-size:22px;font-family:Consolas,monospace}
+  .stage{height:380px;position:relative;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 70%)}
+  .chip{align-self:flex-start;background:rgba(251,146,60,.12);border:1px solid rgba(240,160,90,.28);color:#fed7aa;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(240,160,90,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#fdba74}
+  .foot .s1 b{color:#fff4e8}
+  .foot .s2{font-size:22px;color:#a8805a;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM · 基础元素</span>
+      <div class="kicker">对象树 × 位置查询</div>
+      <h1>子对象<span class="l2">怎么拆解</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>submobjects</b>：一个对象里装着一群子对象</span></div>
+<div><span class="dot"></span><span><b>get_start / get_end / get_center</b>：查询关键位置</span></div>
+<div><span class="dot"></span><span><b>point_from_proportion(0.5)</b>：沿路径走到一半的点</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>mobject.py</span></div>
+        <div class="stage">
+<svg width="100%" height="100%" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet">
+<polyline points="120,270 300,270 300,110" fill="none" stroke="#fb923c" stroke-width="4"/>
+<circle cx="120" cy="270" r="9" fill="#fbbf24"/><text x="86" y="302" fill="#fde68a" font-size="17">start</text>
+<circle cx="300" cy="110" r="9" fill="#f87171"/><text x="312" y="106" fill="#fca5a5" font-size="17">end</text>
+<circle cx="300" cy="270" r="9" fill="#38bdf8"/><text x="312" y="276" fill="#7dd3fc" font-size="17">center</text>
+<circle cx="300" cy="190" r="9" fill="#fb923c"/><text x="312" y="196" fill="#fdba74" font-size="16">0.5</text>
+<g fill="#fff">
+<circle cx="140" cy="270" r="3"/><circle cx="160" cy="270" r="3"/><circle cx="180" cy="270" r="3"/><circle cx="200" cy="270" r="3"/><circle cx="220" cy="270" r="3"/><circle cx="240" cy="270" r="3"/><circle cx="260" cy="270" r="3"/><circle cx="280" cy="270" r="3"/>
+<circle cx="300" cy="250" r="3"/><circle cx="300" cy="230" r="3"/><circle cx="300" cy="210" r="3"/><circle cx="300" cy="170" r="3"/><circle cx="300" cy="150" r="3"/><circle cx="300" cy="130" r="3"/>
+</g>
+<text x="48" y="348" fill="#fed7aa" font-size="18" font-family="Consolas,monospace">a.points → 每个采样点都可查询</text>
+</svg>
+        </div>
+      </div>
+      <div class="chip">✓ 一条折线，藏着这么多可查询的位置</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim · <b>理解对象树与位置查询</b></div>
+    <div class="s2">SUBOBJECTS · 214</div>
+  </div>
+</body>
+</html>

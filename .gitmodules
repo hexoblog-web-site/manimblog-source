@@ -1,0 +1,4 @@
+[submodule "themes/mint"]
+	path = themes/mint
+	url = https://github.com/hexoblog-web-site/Mint.git
+	branch = master

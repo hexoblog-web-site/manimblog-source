@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1400px;height:800px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(150deg,#0b1020 0%,#0f1526 100%);color:#e6edf3;
+    padding:52px 62px;display:flex;flex-direction:column}
+  h1{font-size:34px;color:#fff;margin-bottom:10px;line-height:1.2}
+  .sub{font-size:17px;color:#8fa0c0;margin-bottom:32px}
+  .code{background:#0d1117;border:1px solid #30363d;border-radius:14px;
+    padding:28px 32px;font-family:Consolas,monospace;font-size:19px;line-height:1.95;
+    box-shadow:0 14px 32px rgba(0,0,0,.22)}
+  .code .kw{color:#ff7b72}.code .fn{color:#d2a8ff}.code .cm{color:#8b949e}.code .st{color:#a5d6ff}
+  .rows{margin-top:34px;display:flex;gap:20px;flex:1;align-items:stretch}
+  .card{flex:1;background:rgba(20,28,48,.9);border:1px solid #2a3552;border-radius:14px;
+    padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
+  .card .n{display:inline-block;width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;background:#425aef;color:#fff;font-size:16px;font-weight:700;margin-bottom:14px}
+  .card h2{font-size:21px;color:#79c0ff;margin-bottom:12px}
+  .card p{font-size:17px;line-height:1.85;color:#c9d1d9}
+  .card b{color:#ffd93d}
+  .foot{margin-top:26px;padding:16px 20px;font-size:16px;color:#9fb0d0;text-align:center;
+    background:rgba(66,90,239,.12);border:1px solid rgba(66,90,239,.35);border-radius:12px}
+</style>
+</head>
+<body>
+  <h1>always_redraw 源码三行拆解</h1>
+  <div class="sub">Manim CE 0.22.1 · 本质 = add_updater + become</div>
+  <div class="code">
+<span class="kw">def</span> <span class="fn">always_redraw</span>(func):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mob = <span class="fn">func</span>()&nbsp;&nbsp;<span class="cm"># ① 先造一个初始对象</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;mob.<span class="fn">add_updater</span>(<span class="kw">lambda</span> _: mob.<span class="fn">become</span>(<span class="fn">func</span>()))&nbsp;&nbsp;<span class="cm"># ② 每帧重建并灌回</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> mob&nbsp;&nbsp;<span class="cm"># ③ 外层引用始终是同一个对象</span>
+  </div>
+  <div class="rows">
+    <div class="card"><span class="n">1</span><h2>func()</h2><p>调用一次拿到<b>初始对象</b>。func 必须无必填参数、返回一个 Mobject。</p></div>
+    <div class="card"><span class="n">2</span><h2>add_updater</h2><p>挂一个每帧执行的更新器，<b>lambda _</b> 接收对象本身。</p></div>
+    <div class="card"><span class="n">3</span><h2>become(func())</h2><p>每帧重建新对象，把内容<b>原地替换</b>进 mob —— 引用不变。</p></div>
+  </div>
+  <div class="foot">结构变化用重绘（always_redraw）· 属性变化用原地更新（add_updater）</div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 12% 15%,#3a2140 0%,#2a1738 42%,#150c22 100%);
+    color:#fff;position:relative;
+  }
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;
+    background:linear-gradient(180deg,#ff7ac6,#c99bff 40%,#ffd36e 70%,#7fd9ff)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.22}
+  .g1{width:480px;height:480px;background:#ff7ac6;right:-110px;top:-150px}
+  .g2{width:400px;height:400px;background:#c99bff;right:300px;bottom:-190px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(255,122,198,.6);
+    color:#ffc4e6;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#c6a6d6;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:90px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#ff7ac6}
+  h1 .l2{display:block;font-size:76px;margin-top:4px}
+  .bullets{margin-top:46px;display:flex;flex-direction:column;gap:30px}
+  .bullets div{font-size:30px;line-height:1.4;color:#e0d0ea;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#ff7ac6;flex:none;
+    box-shadow:0 0 0 6px rgba(255,122,198,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(24,12,34,.82);border:1px solid rgba(220,160,220,.28);
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;
+    padding:0 24px;gap:11px;border-bottom:1px solid rgba(220,160,220,.2)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#d9b6d9;font-size:22px;font-family:Consolas,monospace}
+  .card .formula{padding:24px 30px 8px;font-family:Consolas,monospace;font-size:25px;color:#fff;text-align:center}
+  .card .formula .x{color:#ff7ac6}.card .formula .y{color:#ffd36e}
+  .quad{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr 1fr;
+    gap:38px;padding:14px 30px 26px;height:400px}
+  .quad div{border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-family:Consolas,monospace;font-size:23px;font-weight:700;text-align:center}
+  .quad .a{background:rgba(255,122,198,.15);border:2px solid #ff7ac6;color:#ffc4e6}
+  .quad .b{background:rgba(201,155,255,.15);border:2px solid #c99bff;color:#e2caff}
+  .quad .c{background:rgba(255,211,110,.15);border:2px solid #ffd36e;color:#ffe9a8}
+  .quad .d{background:rgba(127,217,255,.15);border:2px solid #7fd9ff;color:#c4edff}
+  .chip{align-self:flex-start;background:rgba(255,122,198,.12);border:1px solid rgba(255,122,198,.4);
+    color:#ffc4e6;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;
+    align-items:center;border-top:1px solid rgba(220,180,220,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#bfa6cc}
+  .foot .s1 b{color:#f5e6fb}
+  .foot .s2{font-size:22px;color:#9c7fae;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 动画与特效</span>
+      <div class="kicker">串联与循环 · 进阶</div>
+      <h1>动画循环<span class="l2">怎么<span class="hl">串联</span>？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>for 循环</b>逐段 play，把变换首尾相接成闭环</span></div>
+        <div><span class="dot"></span><span><b>Succession / LaggedStart</b>顺序与错位两种串联节奏</span></div>
+        <div><span class="dot"></span><span><b>装进循环反复播放</b>，得到不停歇的周期动画</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>chain_cycle.py</span></div>
+        <div class="formula"><span class="x">for</span> anim in anims: <span class="y">self.play</span>(anim)</div>
+        <div class="quad">
+          <div class="a">for + Transform（闭环）</div>
+          <div class="b">Succession（顺序）</div>
+          <div class="c">LaggedStart（错位）</div>
+          <div class="d">for + play（周期）</div>
+        </div>
+      </div>
+      <div class="chip">✓ 一段接一段，画面连续不停</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>把多段动画串成一条流动的时间线</b></div>
+    <div class="s2">ANIMATION CHAIN · 235</div>
+  </div>
+</body>
+</html>

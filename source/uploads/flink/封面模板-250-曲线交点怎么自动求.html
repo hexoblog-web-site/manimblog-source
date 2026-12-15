@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 15% 10%,#0e2a3a 0%,#0a1c2e 45%,#070f1c 100%);
+    color:#fff;position:relative;
+  }
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;
+    background:linear-gradient(180deg,#5ec8f0,#425aef 55%,#f5c86a)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.26}
+  .g1{width:520px;height:520px;background:#5ec8f0;right:-120px;top:-160px}
+  .g2{width:420px;height:420px;background:#f5c86a;right:260px;bottom:-180px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(94,200,240,.6);
+    color:#a6e4f7;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#9fb0d8;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:96px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#5ec8f0}
+  h1 .l2{display:block;font-size:84px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:31px;line-height:1.4;color:#d7def5;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#5ec8f0;flex:none;
+    box-shadow:0 0 0 6px rgba(94,200,240,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(10,20,34,.82);border:1px solid rgba(120,170,220,.28);
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;
+    padding:0 24px;gap:11px;border-bottom:1px solid rgba(120,170,220,.2)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#8fa0c8;font-size:22px;font-family:Consolas,monospace}
+  .card .formula{padding:26px 30px 10px;font-family:Consolas,monospace;font-size:30px;color:#fff;text-align:center}
+  .card .formula .x{color:#5ec8f0}.card .formula .y{color:#f5c86a}.card .formula .z{color:#ff8f6b}
+  .quad{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr;
+    gap:58px;padding:14px 30px 26px;height:380px}
+  .quad div{border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-family:Consolas,monospace;font-size:25px;font-weight:700;text-align:center}
+  .quad .a{background:rgba(94,200,240,.16);border:2px solid #5ec8f0;color:#a6e4f7}
+  .quad .b{background:rgba(245,200,106,.14);border:2px solid #f5c86a;color:#ffe0a0}
+  .quad .c{background:rgba(255,143,107,.14);border:2px solid #ff8f6b;color:#ffc0aa}
+  .chip{align-self:flex-start;background:rgba(94,200,240,.12);border:1px solid rgba(94,200,240,.4);
+    color:#a6e4f7;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;
+    align-items:center;border-top:1px solid rgba(150,170,220,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#aab7dc}
+  .foot .s1 b{color:#e8edff}
+  .foot .s2{font-size:22px;color:#6b7aa5;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 坐标与绘图</span>
+      <div class="kicker">SymPy × Manim · 可视化</div>
+      <h1>曲线交点<span class="l2">怎么<span class="hl">自动求</span></span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>告别目测</b>，把交点坐标的计算整个交给 SymPy，精度不再靠肉眼估计</span></div>
+        <div><span class="dot"></span><span><b>solve / solveset / nsolve</b> 三件套，解析解与数值解一键切换</span></div>
+        <div><span class="dot"></span><span><b>算完即画</b>，数值直接喂给 Manim 定位交点、共享一套流程</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>nsolve.py</span></div>
+        <div class="formula">sin x = <span class="y">x</span>/2 → <span class="z">x≈1.8955</span></div>
+        <div class="quad">
+          <div class="a">solve → 解析解</div>
+          <div class="b">solveset → 解集</div>
+          <div class="c">nsolve(x, 1.8) → 数值解</div>
+        </div>
+      </div>
+      <div class="chip">✓ 不手算、不目测，交点自动定位</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>计算即所得的动画</b></div>
+    <div class="s2">SOLVE &amp; DRAW · 250</div>
+  </div>
+</body>
+</html>

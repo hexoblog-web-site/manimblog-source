@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 78% 14%,#0b3b45 0%,#082e38 44%,#04171d 100%);
+    color:#fff;position:relative}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#22d3ee,#fbbf24 52%,#34d399 78%,#c084fc)}
+  .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28}
+  .g1{width:560px;height:560px;background:#22d3ee;right:-140px;top:-180px}
+  .g2{width:460px;height:460px;background:#fbbf24;right:360px;bottom:-210px}
+  .g3{width:360px;height:360px;background:#c084fc;left:560px;top:620px;opacity:.14}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(34,211,238,.6);
+    color:#a5f3fc;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#a5f3fc;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#22d3ee}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#c2e9f0;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#22d3ee;flex:none;box-shadow:0 0 0 6px rgba(34,211,238,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(4,20,26,.86);border:1px solid rgba(80,210,230,.28);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 24px;gap:11px;border-bottom:1px solid rgba(80,210,230,.28)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#a5f3fc;font-size:22px;font-family:Consolas,monospace}
+  .stage{height:380px;position:relative;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 70%)}
+  .chip{align-self:flex-start;background:rgba(34,211,238,.12);border:1px solid rgba(80,210,230,.28);color:#a5f3fc;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(80,210,230,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#67e8f9}
+  .foot .s1 b{color:#eaf4ff}
+  .foot .s2{font-size:22px;color:#5b8f9e;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM · 节奏与编排</span>
+      <div class="kicker">LaggedStart × run_time × lag_ratio</div>
+      <h1>片头动画<span class="l2">怎么串联</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>LaggedStart</b>：让多个子动画错峰依次启动</span></div>
+<div><span class="dot"></span><span><b>run_time + lag_ratio</b>：一起决定整段动画的快慢节奏</span></div>
+<div><span class="dot"></span><span><b>非线性变形</b>：网格扭曲成波纹，片头的高潮一笔</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>opening.py</span></div>
+        <div class="stage">
+<svg width="100%" height="100%" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet">
+<text x="40" y="56" fill="#e0f7fa" font-size="24" font-family="Consolas,monospace">This is some LaTeX</text>
+<text x="40" y="100" fill="#fbbf24" font-size="26" font-family="Consolas,monospace">∑ 1/n² = π²/6</text>
+<line x1="40" y1="128" x2="520" y2="128" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M40 300 Q90 180 140 300 T240 300 T340 300 T440 300 T540 300" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
+<path d="M40 330 Q90 210 140 330 T240 330 T340 330 T440 330 T540 330" fill="none" stroke="#c084fc" stroke-width="2.5"/>
+<text x="40" y="372" fill="#a5f3fc" font-size="18" font-family="Consolas,monospace">grid.apply_function(sin(x), sin(y))</text>
+</svg>
+        </div>
+      </div>
+      <div class="chip">✓ 写公式 → 变换 → 铺网格 → 非线性变形</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim · <b>把独立动画串成流畅片头</b></div>
+    <div class="s2">OPENING SEQUENCE · 212</div>
+  </div>
+</body>
+</html>

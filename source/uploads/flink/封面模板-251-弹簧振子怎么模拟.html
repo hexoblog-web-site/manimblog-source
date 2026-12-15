@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 14% 12%,#4a1d2e 0%,#2a1330 46%,#140d22 100%);
+    color:#fff;position:relative;
+  }
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;
+    background:linear-gradient(180deg,#ff7a5c,#ffc457 60%,#6cc8ff)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.27}
+  .g1{width:520px;height:520px;background:#ff7a5c;right:-120px;top:-160px}
+  .g2{width:420px;height:420px;background:#4aa8ff;right:290px;bottom:-180px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:60px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(255,122,92,.6);
+    color:#ffb8a3;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#d9a8b8;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:94px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#ff8a6c}
+  h1 .l2{display:block;font-size:80px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:31px;line-height:1.4;color:#f2dce2;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#ff8a6c;flex:none;
+    box-shadow:0 0 0 6px rgba(255,138,108,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:600px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+  .card{background:rgba(26,12,24,.84);border:1px solid rgba(230,140,140,.3);
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;
+    padding:0 24px;gap:11px;border-bottom:1px solid rgba(230,140,140,.22)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#c4a0b0;font-size:22px;font-family:Consolas,monospace}
+  .code{padding:26px 30px;font-family:Consolas,monospace;font-size:26px;line-height:1.65;color:#ffebee}
+  .code .kw{color:#ff9fb1}.code .fn{color:#8fd8ff}.code .st{color:#f5c86a}.code .cm{color:#9a7a88}
+  .code .rs{color:#ff8a6c}
+  .chip{align-self:flex-start;background:rgba(255,138,108,.12);border:1px solid rgba(255,138,108,.4);
+    color:#ffb8a3;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;
+    align-items:center;border-top:1px solid rgba(210,150,160,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#d6b4be}
+  .foot .s1 b{color:#fff0f2}
+  .foot .s2{font-size:22px;color:#9a7a88;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 动画与特效</span>
+      <div class="kicker">SymPy dsolve × ValueTracker · 解析解驱动</div>
+      <h1>弹簧振子<span class="l2">怎么<span class="hl">模拟</span></span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>告别欧拉法</b>手写数值积分能量不守恒、越振越离谱，解析解每一帧都独立精确计算</span></div>
+        <div><span class="dot"></span><span><b>dsolve 求解</b>微分方程直接给出 x(t) 解析式</span></div>
+        <div><span class="dot"></span><span><b>ValueTracker 驱动</b>lambdify 转成快函数注入更新器</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>spring.py</span></div>
+        <div class="code">
+          <div>ode = sp.<span class="fn">Eq</span>(m*sp.<span class="fn">diff</span>(x,t,<span class="st">2</span>) + k*x, <span class="st">0</span>)</div>
+          <div>sol = sp.<span class="fn">dsolve</span>(ode, ics={x(<span class="st">0</span>):<span class="st">2</span>})</div>
+          <div>f = sp.<span class="fn">lambdify</span>(t, sol.rhs, <span class="st">'numpy'</span>)</div>
+          <div>ball.<span class="fn">add_updater</span>(<span class="kw">lambda</span> m: m.<span class="fn">set_x</span>(</div>
+          <div>    axis.<span class="fn">number_to_point</span>(f(tracker.<span class="fn">get_value</span>()))[<span class="st">0</span>]))</div>
+          <div><span class="cm"># 每帧位置由解析式独立算出</span></div>
+        </div>
+      </div>
+      <div class="chip">✓ 只写方程和初始条件，无需数值积分</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>简谐振动的解析解动画</b></div>
+    <div class="s2">OSCILLATOR · 251</div>
+  </div>
+</body>
+</html>

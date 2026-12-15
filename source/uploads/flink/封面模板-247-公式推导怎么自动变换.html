@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 15% 10%,#12233f 0%,#161a38 45%,#0a0c1a 100%);
+    color:#fff;position:relative;
+  }
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;
+    background:linear-gradient(180deg,#5ee0d0,#6b8cff 55%,#c08bff)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.26}
+  .g1{width:520px;height:520px;background:#6b8cff;right:-120px;top:-160px}
+  .g2{width:420px;height:420px;background:#c08bff;right:260px;bottom:-180px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(107,140,255,.6);
+    color:#b9ccff;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#a0add8;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:96px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#8fd8ff}
+  h1 .l2{display:block;font-size:84px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:31px;line-height:1.4;color:#d7def5;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#8fd8ff;flex:none;
+    box-shadow:0 0 0 6px rgba(143,216,255,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(12,18,38,.82);border:1px solid rgba(120,150,220,.28);
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;
+    padding:0 24px;gap:11px;border-bottom:1px solid rgba(120,150,220,.2)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#9faad8;font-size:22px;font-family:Consolas,monospace}
+  .card .formula{padding:26px 30px 10px;font-family:Consolas,monospace;font-size:28px;color:#fff;text-align:center}
+  .card .formula .x{color:#8fd8ff}.card .formula .y{color:#c08bff}
+  .quad{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr;
+    gap:58px;padding:14px 30px 26px;height:380px}
+  .quad div{border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-family:Consolas,monospace;font-size:25px;font-weight:700;text-align:center}
+  .quad .a{background:rgba(143,216,255,.15);border:2px solid #8fd8ff;color:#cceeff}
+  .quad .b{background:rgba(192,139,255,.15);border:2px solid #c08bff;color:#e0c4ff}
+  .quad .c{background:rgba(94,224,208,.14);border:2px solid #5ee0d0;color:#b0f0e8}
+  .chip{align-self:flex-start;background:rgba(107,140,255,.12);border:1px solid rgba(107,140,255,.4);
+    color:#b9ccff;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;
+    align-items:center;border-top:1px solid rgba(150,160,220,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#b0b8dc}
+  .foot .s1 b{color:#e8ecff}
+  .foot .s2{font-size:22px;color:#7b82a5;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 动画与特效</span>
+      <div class="kicker">SymPy × Manim · 可视化</div>
+      <h1>公式推导<span class="l2">怎么<span class="hl">自动变换</span></span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>告别手算展开分解</b>，把代数变形整个交给 SymPy，复杂多项式也能秒出结果</span></div>
+        <div><span class="dot"></span><span><b>expand / factor / latex</b> 三件套，算完直接转成 LaTeX 喂给 Manim 渲染</span></div>
+        <div><span class="dot"></span><span><b>TransformMatchingTex</b>，相同子串自动配对，公式平滑形变不再突兀跳变</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>transform.py</span></div>
+        <div class="formula"><span class="x">x²+2x+1</span> ⟶ <span class="y">(x+1)²</span></div>
+        <div class="quad">
+          <div class="a">expand(expr) → 展开</div>
+          <div class="b">factor(expr) → 分解</div>
+          <div class="c">latex(expr) → MathTex</div>
+        </div>
+      </div>
+      <div class="chip">✓ 算完即转 LaTeX，公式自动形变</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>公式变换的自动化</b></div>
+    <div class="s2">EXPAND &amp; TRANSFORM · 247</div>
+  </div>
+</body>
+</html>

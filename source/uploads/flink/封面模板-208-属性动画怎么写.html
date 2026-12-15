@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1920px; height:1080px; overflow:hidden; font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+         background:linear-gradient(135deg,#07181b 0%,#0c2b30 45%,#123b42 100%); color:#fff; position:relative; }
+  .glow { position:absolute; border-radius:50%; filter:blur(90px); opacity:.32; }
+  .g1 { width:620px; height:620px; background:#2a8f9e; top:-190px; right:140px; }
+  .g2 { width:460px; height:460px; background:#1f6f8f; bottom:-170px; left:-120px; }
+  .wrap { position:relative; z-index:2; display:flex; width:100%; height:100%; padding:120px 110px 90px; }
+  .left { flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .kicker { font-size:30px; letter-spacing:6px; color:#7fe0e8; font-weight:600; margin-bottom:34px; }
+  .kicker::before { content:""; display:inline-block; width:56px; height:5px; background:#7fe0e8;
+                    vertical-align:middle; margin-right:20px; border-radius:3px; }
+  h1 { font-size:106px; line-height:1.18; font-weight:800; letter-spacing:2px;
+       background:linear-gradient(90deg,#fff 0%,#caf5f8 100%); -webkit-background-clip:text;
+       -webkit-text-fill-color:transparent; margin-bottom:30px; }
+  .en { font-size:32px; color:#8fd3da; font-family:Consolas,monospace; letter-spacing:2px; margin-bottom:58px; }
+  .bullets { display:flex; flex-direction:column; gap:24px; }
+  .bullets div { font-size:34px; color:#e2fbff; display:flex; align-items:center; gap:20px; }
+  .bullets .dot { width:14px; height:14px; border-radius:50%; background:#7fe0e8; flex:none;
+                  box-shadow:0 0 18px #7fe0e8; }
+  .bullets div:nth-child(2){ margin-left:36px; }
+  .bullets div:nth-child(3){ margin-left:72px; }
+  .right { width:720px; display:flex; align-items:center; justify-content:center; }
+  .card { width:660px; height:660px; background:rgba(255,255,255,.05);
+          border:2px solid rgba(127,224,232,.32); border-radius:36px; padding:40px;
+          box-shadow:0 30px 90px rgba(0,0,0,.4), inset 0 0 60px rgba(42,143,158,.16); }
+  .card-title { font-size:25px; color:#7fe0e8; letter-spacing:2px; margin-bottom:6px; font-family:Consolas,monospace; }
+  footer { position:absolute; bottom:44px; left:110px; right:110px; display:flex;
+           justify-content:space-between; align-items:center; font-size:24px; color:#6fa8b0; letter-spacing:2px; }
+  .badge { border:1.5px solid rgba(127,224,232,.5); border-radius:100px; padding:12px 30px; color:#b8f0f5; }
+</style>
+</head>
+<body>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <div class="kicker">MANIM 边学边做</div>
+      <h1>属性动画<br>怎么写</h1>
+      <div class="en">.animate · set_fill · rotate · scale</div>
+      <div class="bullets">
+        <div><span class="dot"></span>改属性即变成动画</div>
+        <div><span class="dot"></span>链式调用更简洁</div>
+        <div><span class="dot"></span>起止同态要当心</div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="card-title">square.animate.rotate(PI/4)</div>
+        <svg viewBox="0 0 560 560" width="100%" height="100%">
+          <defs>
+            <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 0 6, 9 3" fill="#7fe0e8"/>
+            </marker>
+          </defs>
+          <!-- dashed outline (before) -->
+          <rect x="210" y="150" width="140" height="140" fill="none" stroke="#4a7f88" stroke-width="2" stroke-dasharray="7 6"/>
+          <!-- rotated square (after) -->
+          <g transform="translate(280,220) rotate(20)">
+            <rect x="-70" y="-70" width="140" height="140" rx="6" fill="#2a8f9e" fill-opacity=".65" stroke="#7fe0e8" stroke-width="3"/>
+          </g>
+          <!-- arrow arc -->
+          <path d="M 360 175 A 110 110 0 0 1 385 280" fill="none" stroke="#7fe0e8" stroke-width="3" marker-end="url(#arr2)"/>
+          <text x="400" y="200" fill="#b8f0f5" font-size="22" font-family="Consolas">PI/4</text>
+          <!-- attribute chips -->
+          <g font-family="Consolas" font-size="16" text-anchor="middle">
+            <rect x="70" y="410" width="120" height="36" rx="18" fill="#123b42" stroke="#2a8f9e" stroke-width="2"/>
+            <text x="130" y="434" fill="#9fe6ec">set_fill</text>
+            <rect x="220" y="410" width="120" height="36" rx="18" fill="#123b42" stroke="#2a8f9e" stroke-width="2"/>
+            <text x="280" y="434" fill="#9fe6ec">shift</text>
+            <rect x="370" y="410" width="120" height="36" rx="18" fill="#123b42" stroke="#2a8f9e" stroke-width="2"/>
+            <text x="430" y="434" fill="#9fe6ec">scale</text>
+          </g>
+          <text x="280" y="500" fill="#6fa8b0" font-size="17" font-family="Consolas" text-anchor="middle">状态插值 · 平滑过渡</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <span>MANIM 动画与特效 · 语法糖篇</span>
+    <span class="badge">边学边做 · 进阶篇</span>
+  </footer>
+</body>
+</html>

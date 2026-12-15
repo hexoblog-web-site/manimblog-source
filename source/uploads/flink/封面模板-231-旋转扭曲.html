@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:"Microsoft YaHei",sans-serif;color:#fff;position:relative;
+  background:radial-gradient(ellipse at 75% 30%,#2b1a4d 0%,#171033 45%,#0a0718 100%)}
+.bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#a06bff,#ff6bc1 55%,#ffd166)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.2}
+.g1{width:540px;height:540px;background:#a06bff;right:-150px;top:-190px}
+.g2{width:420px;height:420px;background:#ff6bc1;left:620px;bottom:-210px}
+.wrap{position:relative;padding:60px 120px 190px;width:100%;height:100%;display:flex;gap:60px}
+.left{flex:1;display:flex;flex-direction:column;justify-content:center}
+.tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(160,107,255,.55);color:#d0b8ff;border-radius:40px;padding:10px 26px;font-size:26px;margin-bottom:34px}
+.kicker{font-size:32px;color:#9b8fc4;font-weight:300;letter-spacing:3px;margin-bottom:8px}
+h1{font-size:94px;line-height:1.14;font-weight:800;letter-spacing:-2px}
+h1 .l2{display:block;font-size:80px;margin-top:4px;color:#ff8fd0}
+.bullets{margin-top:46px;display:flex;flex-direction:column;gap:30px}
+.bullets div{font-size:29px;line-height:1.4;color:#cdc4e8;display:flex;align-items:center;gap:18px}
+.bullets .dot{width:12px;height:12px;border-radius:50%;background:#ff8fd0;flex:none;box-shadow:0 0 0 6px rgba(255,143,208,.14)}
+.bullets b{color:#fff}
+.right{width:640px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.visual{width:600px;height:600px}
+.chip{margin-top:6px;background:rgba(255,143,208,.1);border:1px solid rgba(255,143,208,.35);color:#ffc0e4;border-radius:12px;padding:12px 24px;font-size:24px}
+.foot{position:absolute;left:120px;right:120px;bottom:112px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(160,130,220,.2);padding-top:22px}
+.foot .s1{font-size:26px;color:#9c8fc0}.foot .s1 b{color:#eaf4ff}
+.foot .s2{font-size:22px;color:#756a96;letter-spacing:2px}
+</style></head><body>
+<div class="bar"></div><div class="glow g1"></div><div class="glow g2"></div>
+<div class="wrap">
+ <div class="left">
+  <span class="tag">MANIM 边学边做 · 变换与形变</span>
+  <div class="kicker">TwistAnimation / set_points</div>
+  <h1>旋转扭曲<span class="l2">怎么实现？</span></h1>
+  <div class="bullets">
+   <div><span class="dot"></span><span><b>极坐标变换</b>：转角与到中心的距离相关</span></div>
+   <div><span class="dot"></span><span><b>逐点改写</b>：set_points 实现非刚性形变</span></div>
+   <div><span class="dot"></span><span><b>三实例</b>：方块 / 圆与网格 / 往返形变</span></div>
+  </div>
+ </div>
+ <div class="right">
+  <svg class="visual" viewBox="0 0 600 600" fill="none">
+   <g stroke="#8f7ec4" stroke-width="1.5" opacity="0.6">
+    <path d="M90 300 Q300 250 510 300"/><path d="M90 340 Q300 300 510 340"/>
+    <path d="M90 260 Q300 200 510 260"/><path d="M90 380 Q300 350 510 380"/>
+    <path d="M90 220 Q300 150 510 220"/><path d="M90 420 Q300 400 510 420"/>
+   </g>
+   <circle cx="300" cy="300" r="170" stroke="#5dffb0" stroke-width="7" opacity="0.9"/>
+   <path d="M300 140 Q420 250 300 300 Q180 350 300 460" stroke="#ff8fd0" stroke-width="6"/>
+   <path d="M170 300 Q280 200 300 300 Q320 400 430 300" stroke="#a06bff" stroke-width="6"/>
+   <circle cx="300" cy="300" r="14" fill="#ffd166"/>
+  </svg>
+  <div class="chip">✓ 离中心越近拧得越紧，图形被揉成麻花</div>
+ </div>
+</div>
+<div class="foot"><div class="s1">Manim Community Edition · <b>让每一次形变都有过程</b></div><div class="s2">TWIST EFFECT · 231</div></div>
+</body></html>

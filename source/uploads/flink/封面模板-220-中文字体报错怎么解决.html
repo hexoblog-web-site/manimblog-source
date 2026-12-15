@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 78% 14%,#6b2a24 0%,#4a1f1c 44%,#250f0e 100%);
+    color:#fff;position:relative}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#ff8a5b,#fbbf24 52%,#34d399 78%,#22d3ee)}
+  .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28}
+  .g1{width:560px;height:560px;background:#ff8a5b;right:-140px;top:-180px}
+  .g2{width:460px;height:460px;background:#fbbf24;right:360px;bottom:-210px}
+  .g3{width:360px;height:360px;background:#22d3ee;left:560px;top:620px;opacity:.14}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(255,138,91,.6);
+    color:#ffd0b8;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#ffd0b8;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#ff8a5b}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#f5d9cd;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#ff8a5b;flex:none;box-shadow:0 0 0 6px rgba(255,138,91,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(8,12,28,.86);border:1px solid rgba(255,160,130,.3);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 24px;gap:11px;border-bottom:1px solid rgba(255,160,130,.3)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#ffd0b8;font-size:22px;font-family:Consolas,monospace}
+  .stage{height:380px;position:relative;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 70%)}
+  .chip{align-self:flex-start;background:rgba(255,138,91,.12);border:1px solid rgba(255,160,130,.3);color:#ffd0b8;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,160,130,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#ffb59a}
+  .foot .s1 b{color:#eaf4ff}
+  .foot .s2{font-size:22px;color:#a87060;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 文本与公式</span>
+      <div class="kicker">中文混排 · 报错排查</div>
+      <h1>中文字体报错<span class="l2">怎么解决？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>报错根因</b>：LaTeX 导言区缺中文宏包，\text{} 里汉字触发 Unicode 错误</span></div>
+<div><span class="dot"></span><span><b>首选方案</b>：TexTemplate 注入 ctex，不改源码、可移植</span></div>
+<div><span class="dot"></span><span><b>判断口诀</b>：纯中文用 Text，中文+公式用 MathTex + ctex</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>chinese_formula_fix.py</span></div>
+        <div class="stage">
+<svg width="100%" height="100%" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet">
+<rect x="30" y="30" width="500" height="130" rx="10" fill="rgba(255,95,87,.10)" stroke="#ff6b6b" stroke-width="2"/>
+<text x="48" y="62" fill="#ff8a8a" font-size="19" font-family="monospace">ValueError: Latex error</text>
+<text x="48" y="90" fill="#ff8a8a" font-size="17" font-family="monospace">Unicode character 圆 (U+5706)</text>
+<text x="48" y="124" fill="#ff8a8a" font-size="17" font-family="monospace">✗ 默认导言区缺 ctex</text>
+<path d="M280 168 l0 34" stroke="#fbbf24" stroke-width="3"/>
+<polygon points="280,210 273,196 287,196" fill="#fbbf24"/>
+<rect x="30" y="216" width="500" height="134" rx="10" fill="rgba(52,211,153,.10)" stroke="#34d399" stroke-width="2"/>
+<text x="48" y="248" fill="#6ee7b7" font-size="17" font-family="monospace">TexTemplate().add_to_preamble(</text>
+<text x="48" y="276" fill="#a7f3d0" font-size="17" font-family="monospace">  r"\usepackage[UTF8]{ctex}")</text>
+<text x="48" y="312" fill="#6ee7b7" font-size="19" font-family="monospace">圆的面积 S = πr²  ✓</text>
+</svg>
+        </div>
+      </div>
+      <div class="chip">✓ TexTemplate + ctex → 中文公式不再报错</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>让中文与公式和平共处</b></div>
+    <div class="s2">CHINESE FONT FIX · 220</div>
+  </div>
+</body>
+</html>

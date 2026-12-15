@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 15% 12%,#1c2c3a 0%,#152230 45%,#0a1119 100%);
+    color:#fff;position:relative;
+  }
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;
+    background:linear-gradient(180deg,#5ec8f0,#ffd54a 40%,#ff6b6b 70%,#9be08b)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.22}
+  .g1{width:500px;height:500px;background:#5ec8f0;right:-120px;top:-160px}
+  .g2{width:400px;height:400px;background:#ffd54a;right:280px;bottom:-190px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(94,200,240,.6);
+    color:#bfe9f7;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#93b2c4;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#5ec8f0}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:46px;display:flex;flex-direction:column;gap:30px}
+  .bullets div{font-size:30px;line-height:1.4;color:#cbdce6;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#5ec8f0;flex:none;
+    box-shadow:0 0 0 6px rgba(94,200,240,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(10,22,32,.82);border:1px solid rgba(150,210,230,.28);
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;
+    padding:0 24px;gap:11px;border-bottom:1px solid rgba(150,210,230,.2)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#9dc4d4;font-size:22px;font-family:Consolas,monospace}
+  .card .formula{padding:26px 30px 10px;font-family:Consolas,monospace;font-size:26px;color:#fff;text-align:center}
+  .card .formula .x{color:#5ec8f0}.card .formula .y{color:#ffd54a}
+  .quad{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr;
+    gap:58px;padding:14px 30px 26px;height:380px}
+  .quad div{border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-family:Consolas,monospace;font-size:23px;font-weight:700;text-align:center}
+  .quad .a{background:rgba(94,200,240,.15);border:2px solid #5ec8f0;color:#bfe9f7}
+  .quad .b{background:rgba(255,213,74,.15);border:2px solid #ffd54a;color:#ffe9a8}
+  .quad .c{background:rgba(255,107,107,.15);border:2px solid #ff6b6b;color:#ffc0c0}
+  .chip{align-self:flex-start;background:rgba(94,200,240,.12);border:1px solid rgba(94,200,240,.4);
+    color:#bfe9f7;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;
+    align-items:center;border-top:1px solid rgba(150,200,220,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#9dbccb}
+  .foot .s1 b{color:#e0f2fa}
+  .foot .s2{font-size:22px;color:#6f93a5;letter-spacing:2px}
+  /* 三原色几何图形 */
+  .shapes{position:absolute;right:150px;top:120px;width:180px;height:120px;opacity:.28}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <svg class="shapes" viewBox="0 0 180 120">
+    <circle cx="35" cy="60" r="26" fill="none" stroke="#5ec8f0" stroke-width="5"/>
+    <rect x="70" y="34" width="52" height="52" fill="none" stroke="#ffd54a" stroke-width="5"/>
+    <polygon points="150,30 128,80 172,80" fill="none" stroke="#ff6b6b" stroke-width="5"/>
+  </svg>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 基础元素</span>
+      <div class="kicker">组合与层级 · 入门</div>
+      <h1>多个对象<span class="l2">怎么<span class="hl">一起移动</span>？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>VGroup 把多个对象打包成一个整体</b>，一次操作作用于全体</span></div>
+        <div><span class="dot"></span><span><b>arrange() 自动排布</b>，animate.shift() 让整组一起平移、旋转、缩放</span></div>
+        <div><span class="dot"></span><span><b>省去逐个写动画</b>，组内的相对位置始终保持不变</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>vgroup.py</span></div>
+        <div class="formula"><span class="x">VGroup(a, b, c)</span> · <span class="y">group.animate</span></div>
+        <div class="quad">
+          <div class="a">VGroup(circle, square, tri)</div>
+          <div class="b">arrange(RIGHT, buff=0.9)</div>
+          <div class="c">animate.shift(RIGHT*4.5)</div>
+        </div>
+      </div>
+      <div class="chip">✓ 装进一个组，整体移动 so easy</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>把多个对象当成一个来操作</b></div>
+    <div class="s2">VGROUP MOVE · 241</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 78% 14%,#123a5c 0%,#0c2740 44%,#061421 100%);
+    color:#fff;position:relative}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#7cb7ff,#5eead4 40%,#ff8fa3 68%,#c4b5fd)}
+  .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28}
+  .g1{width:560px;height:560px;background:#4aa8ff;right:-140px;top:-180px}
+  .g2{width:460px;height:460px;background:#5eead4;right:360px;bottom:-210px}
+  .g3{width:360px;height:360px;background:#ff8fa3;left:560px;top:620px;opacity:.14}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(124,183,255,.6);
+    color:#a9cfff;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#a9cfff;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#7cb7ff}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#cfe0ff;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#7cb7ff;flex:none;box-shadow:0 0 0 6px rgba(124,183,255,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(8,12,28,.86);border:1px solid rgba(124,183,255,.3);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 24px;gap:11px;border-bottom:1px solid rgba(124,183,255,.3)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#a9cfff;font-size:22px;font-family:Consolas,monospace}
+  .stage{height:380px;position:relative;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 70%)}
+  .chip{align-self:flex-start;background:rgba(124,183,255,.12);border:1px solid rgba(124,183,255,.3);color:#a9cfff;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(124,183,255,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#8fc9ff}
+  .foot .s1 b{color:#eaf4ff}
+  .foot .s2{font-size:22px;color:#5a7fa0;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 基础元素</span>
+      <div class="kicker">几何对象 · 逐一认识</div>
+      <h1>基础图形怎么<span class="l2">创建？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span>Line / DashedLine / Arrow：线与箭头三兄弟</span></div>
+<div><span class="dot"></span><span>Circle / Ellipse / Arc：圆与弧的画法</span></div>
+<div><span class="dot"></span><span>Polygon / RegularPolygon / 圆角矩形</span></div>
+<div><span class="dot"></span><span>12 个同号视频逐个演示，边看边学</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>basic_shapes.py</span></div>
+        <div class="stage">
+<svg width="100%" height="100%" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet">
+<rect x="45" y="60" width="120" height="90" rx="6" fill="rgba(96,165,250,.15)" stroke="#7cb7ff" stroke-width="3"/>
+<circle cx="270" cy="105" r="45" fill="rgba(52,211,153,.15)" stroke="#5eead4" stroke-width="3"/>
+<polygon points="440,60 490,150 390,150" fill="rgba(251,113,133,.15)" stroke="#ff8fa3" stroke-width="3"/>
+<line x1="45" y1="250" x2="165" y2="250" stroke="#ffd166" stroke-width="5"/>
+<polygon points="190,250 180,244 180,256" fill="#ffd166"/>
+<path d="M230 250 q40 -55 80 0" fill="none" stroke="#c4b5fd" stroke-width="4"/>
+<rect x="360" y="215" width="110" height="70" rx="14" fill="rgba(255,154,118,.15)" stroke="#ff9a76" stroke-width="3"/>
+<text x="105" y="180" fill="#a9cfff" font-size="17" text-anchor="middle" font-family="monospace">Line</text>
+<text x="270" y="180" fill="#8ff0dc" font-size="17" text-anchor="middle" font-family="monospace">Circle</text>
+<text x="440" y="180" fill="#ffb3c1" font-size="17" text-anchor="middle" font-family="monospace">Polygon</text>
+<text x="105" y="300" fill="#ffd166" font-size="16" text-anchor="middle" font-family="monospace">Dashed / Arrow</text>
+<text x="270" y="310" fill="#c4b5fd" font-size="16" text-anchor="middle" font-family="monospace">Arc</text>
+<text x="415" y="320" fill="#ffb99e" font-size="16" text-anchor="middle" font-family="monospace">RoundedRect</text>
+<text x="280" y="366" fill="#9bb2cf" font-size="14" text-anchor="middle" font-family="monospace">线 · 圆 · 多边形 · 弧 · 圆角矩形</text>
+</svg>
+        </div>
+      </div>
+      <div class="chip">✓ 线、圆、多边形、弧——基础形状一次认全</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>从最简单的形状开始画</b></div>
+    <div class="s2">BASIC SHAPES · 203</div>
+  </div>
+</body>
+</html>

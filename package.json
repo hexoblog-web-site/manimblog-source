@@ -1,0 +1,48 @@
+{
+  "name": "hexo-site",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "hexo generate",
+    "clean": "hexo clean",
+    "deploy": "hexo deploy",
+    "server": "hexo server"
+  },
+  "hexo": {
+    "version": "8.1.2"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "clean-css": "^5.3.3",
+    "ejs": "^7.0.2",
+    "figlet": "^1.13.0",
+    "hexo": "^8.1.2",
+    "hexo-abbrlink": "^2.2.1",
+    "hexo-deployer-ftpsync": "^0.2.0",
+    "hexo-deployer-git": "^4.0.0",
+    "hexo-external-link": "^1.0.9",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-baidu-sitemap": "^0.1.9",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-feed": "^4.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-generator-search": "^2.4.3",
+    "hexo-generator-sitemap": "^3.0.1",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-marked": "^7.0.1",
+    "hexo-renderer-pug": "^3.0.0",
+    "hexo-renderer-stylus": "^3.0.0",
+    "hexo-robotstxt-multisitemaps": "^1.1.0",
+    "hexo-safego": "^2.4.0",
+    "hexo-server": "^3.0.0",
+    "hexo-theme-landscape": "^1.0.0",
+    "hexo-util": "^4.0.0",
+    "hexo-wordcount": "^6.0.1",
+    "jpeg-js": "^0.4.4",
+    "js-yaml": "^5.5.1",
+    "katex": "^0.19.1",
+    "pngjs": "^7.0.0",
+    "qrcode": "^1.5.4"
+  }
+}

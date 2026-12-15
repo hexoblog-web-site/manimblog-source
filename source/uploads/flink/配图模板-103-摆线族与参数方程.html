@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1400px;height:800px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(150deg,#0b1020 0%,#0f1526 100%);color:#e6edf3;
+    padding:52px 62px;display:flex;flex-direction:column}
+  h1{font-size:34px;color:#fff;margin-bottom:10px;line-height:1.2}
+  .sub{font-size:17px;color:#8fa0c0;margin-bottom:28px}
+  .code{background:#0d1117;border:1px solid #30363d;border-radius:14px;
+    padding:24px 30px;box-shadow:0 14px 32px rgba(0,0,0,.22)}
+  .code pre{font-family:Consolas,monospace;font-size:17px;line-height:1.85;
+    white-space:pre-wrap;color:#c9d1d9}
+  .code .hl{color:#ffd93d}
+  .code .cm{color:#7d8590}
+  .rows{margin-top:30px;display:flex;gap:20px;flex:1}
+  .card{flex:1;background:rgba(20,28,48,.9);border:1px solid #2a3552;border-radius:14px;
+    padding:24px 24px;display:flex;flex-direction:column}
+  .card h2{font-size:21px;color:#79c0ff;margin-bottom:14px}
+  .card p{font-size:16px;line-height:1.85;color:#c9d1d9}
+  .card b{color:#ffd93d}
+  .foot{margin-top:22px;padding:16px 20px;font-size:16px;color:#9fb0d0;text-align:center;
+    background:rgba(66,90,239,.12);border:1px solid rgba(66,90,239,.35);border-radius:12px}
+</style>
+</head>
+<body>
+  <h1>一个函数接口，画出一族摆线</h1>
+  <div class="sub">ParametricFunction 的核心用法 · 参数方程 → 图形 · Manim CE 0.22.1</div>
+  <div class="code"><pre><span class="cm"># 同一个接口，只换半径 r</span>
+<span class="hl">def</span> cycloid_of(r):
+    <span class="hl">return</span> <span class="hl">lambda</span> t: [r*(t-sin(t)), r*(1-cos(t)), 0]
+curve = <span class="hl">ParametricFunction</span>(cycloid_of(r), t_range=[0, 2*PI])</pre></div>
+  <div class="rows">
+    <div class="card"><h2>参数方程决定形状</h2><p>摆线方程 <b>x=r(t−sin t)、y=r(1−cos t)</b> 返回一个三维点数组，ParametricFunction 按 t_range 采样成曲线。</p></div>
+    <div class="card"><h2>改参数不改绘制逻辑</h2><p>r 从 0.5 到 0.9，拱高和跨度按比例放大；<b>Create 动画的代码一行不变</b>——这就是参数化的价值。</p></div>
+  </div>
+  <div class="foot">写一次绘制逻辑，靠参数生成一族曲线</div>
+</body>
+</html>

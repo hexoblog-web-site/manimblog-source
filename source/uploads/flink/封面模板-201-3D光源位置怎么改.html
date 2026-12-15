@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 78% 14%,#3a2a5c 0%,#261c40 44%,#140e24 100%);
+    color:#fff;position:relative}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#b98cff,#ffd166 45%,#7cb7ff 72%,#5eead4)}
+  .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28}
+  .g1{width:560px;height:560px;background:#8b6fd6;right:-140px;top:-180px}
+  .g2{width:460px;height:460px;background:#ffd166;right:360px;bottom:-210px}
+  .g3{width:360px;height:360px;background:#7cb7ff;left:560px;top:620px;opacity:.14}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(185,140,255,.6);
+    color:#d8c8ff;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#d8c8ff;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#b98cff}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#e4d9ff;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#b98cff;flex:none;box-shadow:0 0 0 6px rgba(185,140,255,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(8,12,28,.86);border:1px solid rgba(185,140,255,.3);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 24px;gap:11px;border-bottom:1px solid rgba(185,140,255,.3)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#d8c8ff;font-size:22px;font-family:Consolas,monospace}
+  .stage{height:380px;position:relative;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 70%)}
+  .chip{align-self:flex-start;background:rgba(185,140,255,.12);border:1px solid rgba(185,140,255,.3);color:#d8c8ff;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(185,140,255,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#c4a8ff}
+  .foot .s1 b{color:#eaf4ff}
+  .foot .s2{font-size:22px;color:#8a76a8;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 相机与3D</span>
+      <div class="kicker">光照 · 曲面明暗</div>
+      <h1>3D 光源位置<span class="l2">怎么改？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span>光源是什么：决定曲面各处的明暗，不是对象颜色</span></div>
+<div><span class="dot"></span><span>camera.light_source.move_to(...) 改光源位置</span></div>
+<div><span class="dot"></span><span>move_to(3*IN) 把光源移到正对屏幕外</span></div>
+<div><span class="dot"></span><span>checkerboard_colors 棋盘格让光照变化更清楚</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>light_source_position.py</span></div>
+        <div class="stage">
+<svg width="100%" height="100%" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet">
+<circle cx="250" cy="200" r="100" fill="none" stroke="#b98cff" stroke-width="2"/>
+<g stroke="#7a5fc4" stroke-width="1" opacity=".5">
+<ellipse cx="250" cy="200" rx="100" ry="35" fill="none"/>
+<ellipse cx="250" cy="200" rx="35" ry="100" fill="none"/>
+<line x1="150" y1="200" x2="350" y2="200"/>
+</g>
+<circle cx="310" cy="130" r="7" fill="#ffe08a"/><text x="322" y="125" fill="#ffe08a" font-size="16" font-family="monospace">light_source</text>
+<path d="M310 130 L250 180" stroke="#ffd166" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M310 130 L225 245" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="5 4" opacity=".6"/>
+<circle cx="250" cy="180" r="14" fill="rgba(255,224,138,.25)"/>
+<text x="250" y="335" fill="#c4a8ff" font-size="16" text-anchor="middle" font-family="monospace">move_to(3*IN) 改光照方向</text>
+<text x="250" y="366" fill="#9c86c4" font-size="14" text-anchor="middle" font-family="monospace">checkerboard_colors 看清曲面明暗</text>
+</svg>
+        </div>
+      </div>
+      <div class="chip">✓ 光源位置一变，同一曲面的明暗立刻不同</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>用光把三维曲面照出立体感</b></div>
+    <div class="s2">LIGHT SOURCE · 201</div>
+  </div>
+</body>
+</html>

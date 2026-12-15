@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1920px; height:1080px; overflow:hidden; font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+         background:linear-gradient(135deg,#0d0b1c 0%,#1b1640 45%,#241d52 100%); color:#fff; position:relative; }
+  .glow { position:absolute; border-radius:50%; filter:blur(90px); opacity:.34; }
+  .g1 { width:640px; height:640px; background:#5a4fc8; top:-190px; right:130px; }
+  .g2 { width:460px; height:460px; background:#7b3fc0; bottom:-170px; left:-120px; }
+  .wrap { position:relative; z-index:2; display:flex; width:100%; height:100%; padding:120px 110px 90px; }
+  .left { flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .kicker { font-size:30px; letter-spacing:6px; color:#b3a8ff; font-weight:600; margin-bottom:34px; }
+  .kicker::before { content:""; display:inline-block; width:56px; height:5px; background:#b3a8ff;
+                    vertical-align:middle; margin-right:20px; border-radius:3px; }
+  h1 { font-size:104px; line-height:1.18; font-weight:800; letter-spacing:2px;
+       background:linear-gradient(90deg,#fff 0%,#ded9ff 100%); -webkit-background-clip:text;
+       -webkit-text-fill-color:transparent; margin-bottom:30px; }
+  .en { font-size:32px; color:#a9a0e8; font-family:Consolas,monospace; letter-spacing:2px; margin-bottom:58px; }
+  .bullets { display:flex; flex-direction:column; gap:24px; }
+  .bullets div { font-size:34px; color:#eeeaff; display:flex; align-items:center; gap:20px; }
+  .bullets .dot { width:14px; height:14px; border-radius:50%; background:#b3a8ff; flex:none;
+                  box-shadow:0 0 18px #b3a8ff; }
+  .bullets div:nth-child(2){ margin-left:36px; }
+  .bullets div:nth-child(3){ margin-left:72px; }
+  .right { width:720px; display:flex; align-items:center; justify-content:center; }
+  .card { width:660px; height:660px; background:rgba(255,255,255,.05);
+          border:2px solid rgba(179,168,255,.32); border-radius:36px; padding:40px;
+          box-shadow:0 30px 90px rgba(0,0,0,.4), inset 0 0 60px rgba(90,79,200,.18); }
+  .card-title { font-size:25px; color:#b3a8ff; letter-spacing:2px; margin-bottom:8px; font-family:Consolas,monospace; }
+  footer { position:absolute; bottom:44px; left:110px; right:110px; display:flex;
+           justify-content:space-between; align-items:center; font-size:24px; color:#8e86c4; letter-spacing:2px; }
+  .badge { border:1.5px solid rgba(179,168,255,.5); border-radius:100px; padding:12px 30px; color:#cfc8ff; }
+</style>
+</head>
+<body>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <div class="kicker">MANIM 边学边做</div>
+      <h1>常用动画<br>怎么编排</h1>
+      <div class="en">Create · Fade · Move · Rotate · Transform</div>
+      <div class="bullets">
+        <div><span class="dot"></span>创建与销毁成对出现</div>
+        <div><span class="dot"></span>移动旋转一目了然</div>
+        <div><span class="dot"></span>变换分保留与替换</div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="card-title">五类动画速查</div>
+        <svg viewBox="0 0 560 560" width="100%" height="100%">
+          <!-- 5 nodes on a ring -->
+          <g font-family="Consolas" font-size="17" text-anchor="middle">
+            <!-- center -->
+            <circle cx="280" cy="280" r="46" fill="#2a2350" stroke="#b3a8ff" stroke-width="3"/>
+            <text x="280" y="288" fill="#fff">动画</text>
+            <!-- node positions -->
+            <g>
+              <circle cx="280" cy="110" r="40" fill="#2a2350" stroke="#7ec8ff" stroke-width="3"/>
+              <text x="280" y="118" fill="#bfe6ff">Create</text>
+            </g>
+            <g>
+              <circle cx="430" cy="225" r="40" fill="#2a2350" stroke="#ff9cc7" stroke-width="3"/>
+              <text x="430" y="233" fill="#ffd0e4">Fade</text>
+            </g>
+            <g>
+              <circle cx="372" cy="410" r="40" fill="#2a2350" stroke="#ffd479" stroke-width="3"/>
+              <text x="372" y="418" fill="#ffe9b8">Move</text>
+            </g>
+            <g>
+              <circle cx="188" cy="410" r="40" fill="#2a2350" stroke="#9ae6b4" stroke-width="3"/>
+              <text x="188" y="418" fill="#c9f5d8">Rotate</text>
+            </g>
+            <g>
+              <circle cx="130" cy="225" r="40" fill="#2a2350" stroke="#c4a0ff" stroke-width="3"/>
+              <text x="130" y="233" fill="#e0ccff">Transform</text>
+            </g>
+            <!-- spokes -->
+            <line x1="280" y1="280" x2="280" y2="150" stroke="#5a528f" stroke-width="2"/>
+            <line x1="280" y1="280" x2="410" y2="238" stroke="#5a528f" stroke-width="2"/>
+            <line x1="280" y1="280" x2="358" y2="388" stroke="#5a528f" stroke-width="2"/>
+            <line x1="280" y1="280" x2="202" y2="388" stroke="#5a528f" stroke-width="2"/>
+            <line x1="280" y1="280" x2="150" y2="238" stroke="#5a528f" stroke-width="2"/>
+          </g>
+          <text x="280" y="520" fill="#8e86c4" font-size="17" font-family="Consolas" text-anchor="middle">13 个例子 · 5 类动画</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <span>MANIM 动画与特效 · 编排篇</span>
+    <span class="badge">边学边做 · 进阶篇</span>
+  </footer>
+</body>
+</html>

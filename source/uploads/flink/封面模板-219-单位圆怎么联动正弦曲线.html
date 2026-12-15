@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 78% 14%,#0b4a52 0%,#093640 44%,#051b22 100%);
+    color:#fff;position:relative}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#22d3ee,#fbbf24 52%,#34d399 78%,#fb7185)}
+  .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28}
+  .g1{width:560px;height:560px;background:#22d3ee;right:-140px;top:-180px}
+  .g2{width:460px;height:460px;background:#fbbf24;right:360px;bottom:-210px}
+  .g3{width:360px;height:360px;background:#34d399;left:560px;top:620px;opacity:.14}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(34,211,238,.6);
+    color:#a5f3fc;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#a5f3fc;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#22d3ee}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#c3eef5;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#22d3ee;flex:none;box-shadow:0 0 0 6px rgba(34,211,238,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(8,12,28,.86);border:1px solid rgba(120,220,240,.28);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 24px;gap:11px;border-bottom:1px solid rgba(120,220,240,.28)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#a5f3fc;font-size:22px;font-family:Consolas,monospace}
+  .stage{height:380px;position:relative;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 70%)}
+  .chip{align-self:flex-start;background:rgba(34,211,238,.12);border:1px solid rgba(120,220,240,.28);color:#a5f3fc;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(120,220,240,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#67e8f9}
+  .foot .s1 b{color:#eaf4ff}
+  .foot .s2{font-size:22px;color:#5a8f9c;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 动画与特效</span>
+      <div class="kicker">updater 联动 · 经典可视化</div>
+      <h1>单位圆怎么联动<span class="l2">正弦曲线？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>updater 推进角度</b>：t_offset += dt × rate，转速与帧率无关</span></div>
+<div><span class="dot"></span><span><b>取模循环</b>：point_from_proportion(t % 1) 让点无限转圈</span></div>
+<div><span class="dot"></span><span><b>always_redraw</b>：每帧重建连线与曲线，y 取圆上点高度即 sin 值</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>sine_unit_circle.py</span></div>
+        <div class="stage">
+<svg width="100%" height="100%" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet">
+<line x1="30" y1="200" x2="530" y2="200" stroke="#7fe3f0" stroke-width="2"/>
+<line x1="130" y1="60" x2="130" y2="340" stroke="#7fe3f0" stroke-width="2"/>
+<circle cx="130" cy="200" r="80" fill="none" stroke="#fbbf24" stroke-width="3"/>
+<circle cx="190" cy="140" r="7" fill="#ffe08a"/>
+<line x1="130" y1="200" x2="190" y2="140" stroke="#fb7185" stroke-width="3"/>
+<line x1="190" y1="140" x2="250" y2="140" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M250 200 C 290 80, 330 80, 370 200 S 450 320, 490 200" fill="none" stroke="#34d399" stroke-width="4"/>
+<text x="118" y="352" fill="#7fe3f0" font-size="18">O</text>
+<text x="200" y="132" fill="#ffe08a" font-size="18">P</text>
+<text x="270" y="120" fill="#6ee7b7" font-size="18">y=sin(t)</text>
+<text x="500" y="190" fill="#7fe3f0" font-size="18">t</text>
+</svg>
+        </div>
+      </div>
+      <div class="chip">✓ 圆上点的高度 = sin 值，曲线与圆天然同步</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>把 sin 从圆周运动里长出来</b></div>
+    <div class="s2">UNIT CIRCLE · 219</div>
+  </div>
+</body>
+</html>

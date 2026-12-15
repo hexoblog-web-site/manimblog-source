@@ -1,0 +1,9 @@
+# This file records the segment order used by Manim.
+file 'file:D:/DedeCMS/uploads/soft/2026/0622/media/videos/20260622120000001/480p15/partial_movie_files/DynamicMullerLyer/e23f66c9a804557640474fc89a1f4ab4d973952b9e1ae8072f448da8d4604e1b.mp4'
+file 'file:D:/DedeCMS/uploads/soft/2026/0622/media/videos/20260622120000001/480p15/partial_movie_files/DynamicMullerLyer/5a48f5775149757b2b44a36f1843b60ee0bf85f8299066f0952b4428905ad003.mp4'
+file 'file:D:/DedeCMS/uploads/soft/2026/0622/media/videos/20260622120000001/480p15/partial_movie_files/DynamicMullerLyer/d163002bb9edd4c606086fd4db31f00de2e24d17e7cfcb8684b0cc0a605f4abf.mp4'
+file 'file:D:/DedeCMS/uploads/soft/2026/0622/media/videos/20260622120000001/480p15/partial_movie_files/DynamicMullerLyer/2fb4c3e3b354f11c95a284801122f3b464c635b1acd20c8c51b8caaf5a839212.mp4'
+file 'file:D:/DedeCMS/uploads/soft/2026/0622/media/videos/20260622120000001/480p15/partial_movie_files/DynamicMullerLyer/21d1f45a152f1e361610bb1a05f03c6ce4bd5d65981f1b35a2ef03efa1eed299.mp4'
+file 'file:D:/DedeCMS/uploads/soft/2026/0622/media/videos/20260622120000001/480p15/partial_movie_files/DynamicMullerLyer/a53881e42e4ff0bb1682e4306078dac120be2070f61bad766ade2cc9e5a0eaf8.mp4'
+file 'file:D:/DedeCMS/uploads/soft/2026/0622/media/videos/20260622120000001/480p15/partial_movie_files/DynamicMullerLyer/f41bbce1a60ea8b317ec69470add19ab3c59601fd2315e63e7c3792b813d906e.mp4'
+file 'file:D:/DedeCMS/uploads/soft/2026/0622/media/videos/20260622120000001/480p15/partial_movie_files/DynamicMullerLyer/c0d35b3ad02b4a2ad8c34a90da4935cb3254c2e0a768a55a1974b406890c6aa1.mp4'

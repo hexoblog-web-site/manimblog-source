@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1400px;height:800px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(150deg,#0b1020 0%,#0f1526 100%);color:#e6edf3;
+    padding:52px 62px;display:flex;flex-direction:column}
+  h1{font-size:34px;color:#fff;margin-bottom:10px;line-height:1.2}
+  .sub{font-size:17px;color:#8fa0c0;margin-bottom:32px}
+  .code{background:#0d1117;border:1px solid #30363d;border-radius:14px;
+    padding:28px 32px;box-shadow:0 14px 32px rgba(0,0,0,.22)}
+  .code pre{font-family:Consolas,monospace;font-size:18px;line-height:1.8;
+    white-space:pre-wrap;color:#c9d1d9}
+  .rows{margin-top:34px;display:flex;gap:20px;flex:1;align-items:stretch}
+  .card{flex:1;background:rgba(20,28,48,.9);border:1px solid #2a3552;border-radius:14px;
+    padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
+  .card .n{display:inline-block;width:32px;height:32px;line-height:32px;text-align:center;border-radius:50%;background:#425aef;color:#fff;font-size:16px;font-weight:700;margin-bottom:14px}
+  .card h2{font-size:21px;color:#79c0ff;margin-bottom:12px}
+  .card p{font-size:17px;line-height:1.85;color:#c9d1d9}
+  .card b{color:#ffd93d}
+  .foot{margin-top:26px;padding:16px 20px;font-size:16px;color:#9fb0d0;text-align:center;
+    background:rgba(66,90,239,.12);border:1px solid rgba(66,90,239,.35);border-radius:12px}
+</style>
+</head>
+<body>
+  <h1>TexTemplate 要点拆解</h1>
+  <div class="sub">Manim CE 0.22.1 · 文本与公式 · 进阶</div>
+  <div class="code"><pre>TexTemplate(tex_compiler=&#x27;latex&#x27;, output_format=&#x27;.dvi&#x27;, documentclass=&#x27;\\documentclass[preview]{standalone}&#x27;, preamble=&#x27;...&#x27;, placeholder_text=&#x27;YourTextHere&#x27;)
+MathTex(*tex_strings, arg_separator=&#x27; &#x27;, substrings_to_isolate=None, tex_to_color_map=None, tex_environment=&#x27;align*&#x27;, **kwargs)</pre></div>
+  <div class="rows">
+    <div class="card"><span class="n">1</span><h2>真实签名</h2><p>用 <b>inspect.signature</b> 实读 0.22.1，参数默认值一眼看清。</p></div>
+    <div class="card"><span class="n">2</span><h2>两支脚本</h2><p>最简示例先跑通，再叠加进阶写法；每支都配视频与源码下载。</p></div>
+    <div class="card"><span class="n">3</span><h2>参数与坑</h2><p>关键参数、常见报错、什么时候选它，都在正文逐条对照。</p></div>
+  </div>
+  <div class="foot">先看效果 → 再拆参数 → 最后自己跑通</div>
+</body>
+</html>

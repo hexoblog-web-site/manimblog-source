@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1400px;height:800px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(150deg,#0b1020 0%,#0f1526 100%);color:#e6edf3;
+    padding:52px 62px;display:flex;flex-direction:column}
+  h1{font-size:34px;color:#fff;margin-bottom:10px;line-height:1.2}
+  .sub{font-size:17px;color:#8fa0c0;margin-bottom:28px}
+  .rows{margin-top:8px;display:flex;gap:22px;flex:1;align-items:stretch}
+  .card{flex:1;background:rgba(20,28,48,.9);border:1px solid #2a3552;border-radius:14px;
+    padding:26px 26px;display:flex;flex-direction:column}
+  .card .tag{display:inline-block;align-self:flex-start;font-size:15px;padding:5px 14px;
+    border-radius:20px;margin-bottom:16px;font-family:Consolas,monospace}
+  .card.undir .tag{background:rgba(74,168,255,.16);border:1px solid #4aa8ff;color:#8ecbff}
+  .card.dir .tag{background:rgba(94,224,176,.16);border:1px solid #5ee0b0;color:#8ff0c9}
+  .card h2{font-size:22px;color:#fff;margin-bottom:14px}
+  .code{background:#0d1117;border:1px solid #30363d;border-radius:10px;
+    padding:18px 20px;margin-bottom:16px}
+  .code pre{font-family:Consolas,monospace;font-size:15px;line-height:1.7;
+    white-space:pre-wrap;color:#c9d1d9}
+  .code .hl{color:#ffd93d}
+  .card p{font-size:16px;line-height:1.8;color:#c9d1d9}
+  .card b{color:#ffd93d}
+  .foot{margin-top:22px;padding:16px 20px;font-size:16px;color:#9fb0d0;text-align:center;
+    background:rgba(66,90,239,.12);border:1px solid rgba(66,90,239,.35);border-radius:12px}
+</style>
+</head>
+<body>
+  <h1>Graph 与 DiGraph：顺序决定方向</h1>
+  <div class="sub">同样的顶点和边，换个类，箭头就出来了 · Manim CE 0.22.1</div>
+  <div class="rows">
+    <div class="card undir">
+      <span class="tag">Graph · 无向</span>
+      <h2>边没有方向</h2>
+      <div class="code"><pre>Graph(vertices,
+      <span class="hl">edges</span>,
+      layout="circular")</pre></div>
+      <p>边 <b>(0,1)</b> 与 <b>(1,0)</b> 表示同一条边，画出来没有箭头。适合关系网、社交连接、无向拓扑。</p>
+    </div>
+    <div class="card dir">
+      <span class="tag">DiGraph · 有向</span>
+      <h2>顺序 = 箭头方向</h2>
+      <div class="code"><pre>DiGraph(vertices,
+      <span class="hl">edges</span>,
+      layout="circular")</pre></div>
+      <p>边 <b>(0,1)</b> 画从 0 指向 1 的箭头，<b>(1,0)</b> 方向相反。适合流程、依赖、有向遍历。</p>
+    </div>
+  </div>
+  <div class="foot">两个类签名相同、容器相同，唯一的语义分岔就在「边的顺序有没有意义」</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 78% 14%,#0b3a4a 0%,#082a36 44%,#05171e 100%);
+    color:#fff;position:relative}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#4dd0e1,#8fa8ff 45%,#5eead4 72%,#ffd166)}
+  .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28}
+  .g1{width:560px;height:560px;background:#2aa8c4;right:-140px;top:-180px}
+  .g2{width:460px;height:460px;background:#8fa8ff;right:360px;bottom:-210px}
+  .g3{width:360px;height:360px;background:#5eead4;left:560px;top:620px;opacity:.14}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(77,208,225,.6);
+    color:#b8f4fb;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#b8f4fb;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#4dd0e1}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#d2eef4;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#4dd0e1;flex:none;box-shadow:0 0 0 6px rgba(77,208,225,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(8,12,28,.86);border:1px solid rgba(77,208,225,.3);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 24px;gap:11px;border-bottom:1px solid rgba(77,208,225,.3)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#b8f4fb;font-size:22px;font-family:Consolas,monospace}
+  .stage{height:380px;position:relative;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 70%)}
+  .chip{align-self:flex-start;background:rgba(77,208,225,.12);border:1px solid rgba(77,208,225,.3);color:#b8f4fb;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(77,208,225,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#7fdcec}
+  .foot .s1 b{color:#eaf4ff}
+  .foot .s2{font-size:22px;color:#5a98a8;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 动画与特效</span>
+      <div class="kicker">WaterRipple · 自定义动画</div>
+      <h1>水波纹怎么<span class="l2">实现？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span>同心椭圆由中心向外一圈圈扩散淡出</span></div>
+<div><span class="dot"></span><span>动画插值：半径、透明度随时间变化</span></div>
+<div><span class="dot"></span><span>颜色与粗细的层次搭配</span></div>
+<div><span class="dot"></span><span>动画结束后及时清理资源</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>water_ripple.py</span></div>
+        <div class="stage">
+<svg width="100%" height="100%" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet">
+<ellipse cx="280" cy="200" rx="60" ry="22" fill="none" stroke="#4dd0e1" stroke-width="3"/>
+<ellipse cx="280" cy="200" rx="120" ry="44" fill="none" stroke="#4dd0e1" stroke-width="2.5" opacity=".75"/>
+<ellipse cx="280" cy="200" rx="180" ry="66" fill="none" stroke="#4dd0e1" stroke-width="2" opacity=".5"/>
+<ellipse cx="280" cy="200" rx="240" ry="88" fill="none" stroke="#4dd0e1" stroke-width="1.5" opacity=".3"/>
+<circle cx="280" cy="200" r="9" fill="#8ff7ff"/>
+<rect x="40" y="40" width="200" height="46" rx="10" fill="rgba(77,208,225,.1)" stroke="#4dd0e1" stroke-width="2"/>
+<text x="140" y="70" fill="#b8f4fb" font-size="16" text-anchor="middle" font-family="monospace">WaterRipple 类</text>
+<text x="280" y="330" fill="#8fe8f2" font-size="16" text-anchor="middle" font-family="monospace">同心波纹由中心向外扩散淡出</text>
+<text x="280" y="362" fill="#6fafba" font-size="14" text-anchor="middle" font-family="monospace">插值算法 · 颜色透明度 · 动画结束资源清理</text>
+</svg>
+        </div>
+      </div>
+      <div class="chip">✓ 一圈圈同心波纹从中心荡漾开去</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>用同心波纹画出水面的涟漪</b></div>
+    <div class="s2">WATER RIPPLE · 195</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 14% 12%,#123a3c 0%,#0f2c38 45%,#081822 100%);
+    color:#fff;position:relative;
+  }
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;
+    background:linear-gradient(180deg,#4fe0c0,#5ec8f0 40%,#ffd54a 70%,#ff8a6b)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.22}
+  .g1{width:480px;height:480px;background:#4fe0c0;right:-110px;top:-160px}
+  .g2{width:400px;height:400px;background:#ffd54a;right:290px;bottom:-190px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(79,224,192,.6);
+    color:#a9f0e2;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#93bcc0;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#4fe0c0}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:46px;display:flex;flex-direction:column;gap:30px}
+  .bullets div{font-size:30px;line-height:1.4;color:#c9e4e2;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#4fe0c0;flex:none;
+    box-shadow:0 0 0 6px rgba(79,224,192,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(8,24,32,.82);border:1px solid rgba(130,210,205,.28);
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;
+    padding:0 24px;gap:11px;border-bottom:1px solid rgba(130,210,205,.2)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#9fd0cc;font-size:22px;font-family:Consolas,monospace}
+  .card .formula{padding:24px 30px 8px;font-family:Consolas,monospace;font-size:26px;color:#fff;text-align:center}
+  .card .formula .x{color:#4fe0c0}.card .formula .y{color:#ffd54a}
+  .quad{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr 1fr;
+    gap:38px;padding:14px 30px 26px;height:400px}
+  .quad div{border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-family:Consolas,"Microsoft YaHei",monospace;font-size:23px;font-weight:700;text-align:center}
+  .quad .a{background:rgba(79,224,192,.15);border:2px solid #4fe0c0;color:#a9f0e2}
+  .quad .b{background:rgba(94,200,240,.15);border:2px solid #5ec8f0;color:#bfe9f7}
+  .quad .c{background:rgba(255,213,74,.15);border:2px solid #ffd54a;color:#ffe9a8}
+  .quad .d{background:rgba(255,138,107,.15);border:2px solid #ff8a6b;color:#ffc9bc}
+  .chip{align-self:flex-start;background:rgba(79,224,192,.12);border:1px solid rgba(79,224,192,.4);
+    color:#a9f0e2;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;
+    align-items:center;border-top:1px solid rgba(140,200,195,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#8fb8b6}
+  .foot .s1 b{color:#dff5f1}
+  .foot .s2{font-size:22px;color:#69918f;letter-spacing:2px}
+  /* 坐标轴箭头装饰 */
+  .axis svg{width:190px;height:130px;opacity:.3}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="axis" style="position:absolute;right:150px;top:110px">
+    <svg viewBox="0 0 190 130">
+      <line x1="10" y1="115" x2="180" y2="115" stroke="#5ec8f0" stroke-width="3"/>
+      <line x1="10" y1="115" x2="10" y2="10" stroke="#5ec8f0" stroke-width="3"/>
+      <line x1="14" y1="112" x2="150" y2="30" stroke="#4fe0c0" stroke-width="5"/>
+      <polygon points="150,30 138,36 145,43" fill="#4fe0c0"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 基础元素</span>
+      <div class="kicker">向量与线代 · 高中数学</div>
+      <h1>向量<span class="l2">怎么<span class="hl">画</span>？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>坐标表示</b>：从原点指向 (x, y) 的有向线段</span></div>
+        <div><span class="dot"></span><span><b>加法用平行四边形</b>，数量积把模长与夹角连起来</span></div>
+        <div><span class="dot"></span><span><b>数乘只改长度或反向</b>，方向仍在同一条直线上</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>vector.py</span></div>
+        <div class="formula"><span class="x">Arrow</span>(O, P) · <span class="y">plane.c2p</span>(x, y)</div>
+        <div class="quad">
+          <div class="a">坐标表示 (3, 2)</div>
+          <div class="b">加法 a + b</div>
+          <div class="c">数量积 |a||b|cosθ</div>
+          <div class="d">数乘 2a / -a</div>
+        </div>
+      </div>
+      <div class="chip">✓ 数形结合，向量一画就懂</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>把高中向量画成看得见的箭头</b></div>
+    <div class="s2">VECTOR DRAW · 236</div>
+  </div>
+</body>
+</html>

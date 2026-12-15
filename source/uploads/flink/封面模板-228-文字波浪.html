@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:"Microsoft YaHei",sans-serif;color:#fff;position:relative;
+  background:radial-gradient(ellipse at 76% 30%,#1a2447 0%,#111a35 45%,#080d1c 100%)}
+.bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#5eead4,#60a5fa 50%,#c084fc)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.2}
+.g1{width:540px;height:540px;background:#5eead4;right:-150px;top:-190px}
+.g2{width:420px;height:420px;background:#c084fc;left:620px;bottom:-210px}
+.wrap{position:relative;padding:60px 120px 190px;width:100%;height:100%;display:flex;gap:60px}
+.left{flex:1;display:flex;flex-direction:column;justify-content:center}
+.tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(94,234,212,.55);color:#a5f3e6;border-radius:40px;padding:10px 26px;font-size:26px;margin-bottom:34px}
+.kicker{font-size:32px;color:#93a6c8;font-weight:300;letter-spacing:3px;margin-bottom:8px}
+h1{font-size:94px;line-height:1.14;font-weight:800;letter-spacing:-2px}
+h1 .l2{display:block;font-size:80px;margin-top:4px;color:#5eead4}
+.bullets{margin-top:46px;display:flex;flex-direction:column;gap:30px}
+.bullets div{font-size:29px;line-height:1.4;color:#c6d0e6;display:flex;align-items:center;gap:18px}
+.bullets .dot{width:12px;height:12px;border-radius:50%;background:#5eead4;flex:none;box-shadow:0 0 0 6px rgba(94,234,212,.14)}
+.bullets b{color:#fff}
+.right{width:640px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.wavebox{width:600px;height:360px;display:flex;align-items:center;justify-content:center;background:rgba(8,14,30,.7);border:1px solid rgba(94,234,212,.28);border-radius:18px;box-shadow:0 24px 55px rgba(0,0,0,.45)}
+.wavebox svg{width:560px;height:300px}
+.chip{margin-top:26px;background:rgba(94,234,212,.1);border:1px solid rgba(94,234,212,.35);color:#a5f3e6;border-radius:12px;padding:12px 24px;font-size:24px}
+.foot{position:absolute;left:120px;right:120px;bottom:112px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(120,170,190,.2);padding-top:22px}
+.foot .s1{font-size:26px;color:#93a4c4}.foot .s1 b{color:#eaf4ff}
+.foot .s2{font-size:22px;color:#6f7f9e;letter-spacing:2px}
+</style></head><body>
+<div class="bar"></div><div class="glow g1"></div><div class="glow g2"></div>
+<div class="wrap">
+ <div class="left">
+  <span class="tag">MANIM 边学边做 · 文本与排版</span>
+  <div class="kicker">WaveText / interpolate_mobject</div>
+  <h1>文字波浪<span class="l2">动画怎么实现？</span></h1>
+  <div class="bullets">
+   <div><span class="dot"></span><span><b>逐字符错相</b>：同一正弦函数错开相位</span></div>
+   <div><span class="dot"></span><span><b>三参数</b>：振幅 / 频率 / 相位步长</span></div>
+   <div><span class="dot"></span><span><b>三实例</b>：英文 / 振幅对比 / 中文</span></div>
+  </div>
+ </div>
+ <div class="right">
+  <div class="wavebox">
+   <svg viewBox="0 0 560 300" fill="none">
+    <path d="M30 150 Q70 90 110 150 T190 150 T270 150 T350 150 T430 150 T510 150" stroke="#5eead4" stroke-width="2" opacity="0.5"/>
+    <text x="70" y="138" fill="#5eead4" font-size="44" font-family="Consolas">W</text>
+    <text x="135" y="172" fill="#60a5fa" font-size="44" font-family="Consolas">A</text>
+    <text x="200" y="120" fill="#c084fc" font-size="44" font-family="Consolas">V</text>
+    <text x="265" y="182" fill="#5eead4" font-size="44" font-family="Consolas">E</text>
+    <text x="330" y="132" fill="#60a5fa" font-size="44" font-family="Consolas">!</text>
+    <path d="M30 230 Q90 200 150 230 T270 230 T390 230 T510 230" stroke="#c084fc" stroke-width="2" opacity="0.4"/>
+   </svg>
+  </div>
+  <div class="chip">✓ 让每个字错开一点，波形就传起来了</div>
+ </div>
+</div>
+<div class="foot"><div class="s1">Manim Community Edition · <b>让每一行文字都有节奏</b></div><div class="s2">WAVE TEXT · 228</div></div>
+</body></html>

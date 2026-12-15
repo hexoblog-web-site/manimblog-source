@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 80% 16%,#3a1e52 0%,#2a1740 42%,#140c22 100%);
+    color:#fff;position:relative}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#b56cff,#ff7eb3 45%,#ffd166 72%,#8be9fd)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.20}
+  .g1{width:520px;height:520px;background:#b56cff;right:-130px;top:-170px}
+  .g2{width:420px;height:420px;background:#ff7eb3;right:340px;bottom:-200px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(181,108,255,.6);
+    color:#e0b8ff;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#b39bc4;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#ff7eb3}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#d8c9e2;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#ff7eb3;flex:none;box-shadow:0 0 0 6px rgba(255,126,179,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(10,16,32,.84);border:1px solid rgba(181,108,255,.30);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 24px;gap:11px;border-bottom:1px solid rgba(181,108,255,.30)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#d9b8ee;font-size:22px;font-family:Consolas,monospace}
+  .card .formula{padding:26px 30px 10px;font-family:Consolas,monospace;font-size:26px;color:#fff;text-align:center}
+  .card .formula .x{color:#b56cff}.card .formula .y{color:#ffd166}
+  .quad{display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr 1fr;gap:58px;padding:14px 30px 26px;height:380px}
+  .quad div{border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:Consolas,monospace;font-size:23px;font-weight:700;text-align:center}
+  .quad .a{background:rgba(181,108,255,.15);border:2px solid #b56cff;color:#b56cff}
+  .quad .b{background:rgba(255,126,179,.15);border:2px solid #ffd166;color:#ffd166}
+  .quad .c{background:rgba(139,233,253,.15);border:2px solid #b56cff;color:#8be9fd}
+  .chip{align-self:flex-start;background:rgba(255,126,179,.12);border:1px solid rgba(181,108,255,.30);color:#e0b8ff;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(181,140,220,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#a990bd}
+  .foot .s1 b{color:#eaf4ff}
+  .foot .s2{font-size:22px;color:#7d6794;letter-spacing:2px}
+  
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <svg style="position:absolute;right:60px;top:70px;width:300px;height:150px;opacity:.5" viewBox="0 0 300 150">
+  <path d="M20 130 L280 20" fill="none" stroke="#ff7eb3" stroke-width="4" stroke-dasharray="7 8"/>
+  <text x="24" y="120" fill="#b56cff" font-size="26" font-family="Consolas">0</text>
+  <text x="150" y="60" fill="#ffd166" font-size="26" font-family="Consolas">50</text>
+  <text x="258" y="26" fill="#8be9fd" font-size="26" font-family="Consolas">100</text>
+</svg>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 状态驱动</span>
+      <div class="kicker">updater 联动 · 入门到进阶</div>
+      <h1>计数动画<span class="l2">怎么实现？</span></h1>
+      <div class="bullets">
+                <div><span class="dot"></span><span><b>三种写法</b>：自定义 Count / ValueTracker / 内置动画，各配实例</span></div>
+        <div><span class="dot"></span><span><b>状态 + 重绘</b> 是数字动起来的底层机制</span></div>
+        <div><span class="dot"></span><span><b>联动场景</b>用 always_redraw，一个状态全班跟着变</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>count.py</span></div>
+        <div class="formula"><span class="x">tracker</span> → <span class="y">DecimalNumber</span></div>
+        <div class="quad">
+          <div class="a">ValueTracker(0)</div>
+          <div class="b">always_redraw(...)</div>
+          <div class="c">ChangeDecimalToValue</div>
+        </div>
+      </div>
+      <div class="chip">✓ 数字不再是死的，每一帧都在重画</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>让每一次计数都有过程</b></div>
+    <div class="s2">COUNT ANIMATION · 232</div>
+  </div>
+</body>
+</html>

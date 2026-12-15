@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 15% 10%,#0e2747 0%,#0b1c38 45%,#070f22 100%);
+    color:#fff;position:relative;
+  }
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;
+    background:linear-gradient(180deg,#4fc3f7,#3b82f6 60%,#7b5cff)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.26}
+  .g1{width:520px;height:520px;background:#4fc3f7;right:-120px;top:-160px}
+  .g2{width:420px;height:420px;background:#3b82f6;right:260px;bottom:-180px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:66px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(79,195,247,.6);
+    color:#9fdcf9;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#9db6d8;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:104px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#4fc3f7}
+  h1 .l2{display:block;font-size:90px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:32px;line-height:1.4;color:#d7e4f5;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#4fc3f7;flex:none;
+    box-shadow:0 0 0 6px rgba(79,195,247,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:610px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(8,20,44,.82);border:1px solid rgba(120,160,220,.3);
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;
+    padding:0 24px;gap:11px;border-bottom:1px solid rgba(120,160,220,.2)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#8fa8c8;font-size:22px;font-family:Consolas,monospace}
+  .card pre{padding:26px 30px;font-family:Consolas,"Courier New",monospace;font-size:26px;line-height:1.78;color:#d7e4f5}
+  .card pre .c{color:#6b7aa5}
+  .card pre .k{color:#7fb0ff}
+  .card pre .s{color:#7ee0b8}
+  .card pre .y{color:#f5d07a}
+  .chip{align-self:flex-start;background:rgba(79,195,247,.12);border:1px solid rgba(79,195,247,.42);
+    color:#9fdcf9;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;
+    align-items:center;border-top:1px solid rgba(150,180,220,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#aab7dc}
+  .foot .s1 b{color:#e8edff}
+  .foot .s2{font-size:22px;color:#6b7aa5;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 入门系列</span>
+      <div class="kicker">Manim 入门 · 第一篇</div>
+      <h1>把 Python<span class="l2"><span class="hl">环境装对</span></span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>版本选对</b> Python 3.11～3.14 都能用，第一步选对版本不走弯路</span></div>
+        <div><span class="dot"></span><span><b>PATH 搞清</b> 命令行认得 python 才算数</span></div>
+        <div><span class="dot"></span><span><b>虚拟环境隔离</b> uv 管依赖不污染系统</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>terminal</span></div>
+        <pre><span class="c"># 查版本：下限 3.11</span>
+<span class="k">python</span> --version
+<span class="s">Python 3.14.0</span>
+
+<span class="c"># 建虚拟环境</span>
+<span class="k">uv venv</span> .venv
+
+<span class="c"># 验收：能跑起来</span>
+<span class="k">uv run python</span> -c <span class="y">"print('ok')"</span>
+<span class="s">✓ 环境就绪，不污染系统</span></pre>
+      </div>
+      <div class="chip">✓ 装对 Python，后面才顺</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>Python 环境准备</b></div>
+    <div class="s2">GETTING STARTED · 01</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 13% 14%,#1b2750 0%,#16264a 42%,#0a1128 100%);
+    color:#fff;position:relative;
+  }
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;
+    background:linear-gradient(180deg,#7aa2ff,#5ec8f0 40%,#ffd54a 70%,#9be08b)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.2}
+  .g1{width:480px;height:480px;background:#7aa2ff;right:-110px;top:-150px}
+  .g2{width:400px;height:400px;background:#ffd54a;right:300px;bottom:-190px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(122,162,255,.6);
+    color:#c4d6ff;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#9db0d8;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:88px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#7aa2ff}
+  h1 .l2{display:block;font-size:74px;margin-top:4px}
+  .bullets{margin-top:44px;display:flex;flex-direction:column;gap:28px}
+  .bullets div{font-size:29px;line-height:1.4;color:#cdd8ee;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#7aa2ff;flex:none;
+    box-shadow:0 0 0 6px rgba(122,162,255,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(10,18,42,.82);border:1px solid rgba(150,180,240,.28);
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;
+    padding:0 24px;gap:11px;border-bottom:1px solid rgba(150,180,240,.2)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#a9c0e8;font-size:22px;font-family:Consolas,monospace}
+  .card .formula{padding:22px 30px 10px;font-family:Consolas,monospace;font-size:27px;color:#fff;text-align:center}
+  .card .formula .x{color:#7aa2ff}.card .formula .y{color:#ffd54a}
+  .seg{display:flex;gap:12px;padding:6px 30px 14px;justify-content:center}
+  .seg div{flex:1;height:52px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    font-family:Consolas,monospace;font-size:21px;font-weight:700}
+  .seg .skip{background:rgba(120,130,150,.12);border:2px solid #5a6478;color:#7c8699}
+  .seg .keep{background:rgba(122,162,255,.18);border:2px solid #7aa2ff;color:#c4d6ff}
+  .seg .keep2{background:rgba(255,213,74,.15);border:2px solid #ffd54a;color:#ffe9a8}
+  .rowlabel{display:flex;gap:12px;padding:0 30px 8px;justify-content:center}
+  .rowlabel div{flex:1;text-align:center;font-size:16px;color:#8a9ac0;font-family:Consolas,monospace}
+  .chip{align-self:flex-start;background:rgba(122,162,255,.12);border:1px solid rgba(122,162,255,.4);
+    color:#c4d6ff;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;
+    align-items:center;border-top:1px solid rgba(150,180,220,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#9db0d0}
+  .foot .s1 b{color:#e0ecff}
+  .foot .s2{font-size:22px;color:#7488b0;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 场景与配置</span>
+      <div class="kicker">命令行技巧 · 进阶</div>
+      <h1>从中间<span class="l2"><span class="hl">续渲</span>怎么做？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>长场景只改结尾</b>，不必从头再渲一遍</span></div>
+        <div><span class="dot"></span><span><b>-n 3,5</b> 只渲第 3 到 5 段，<b>-n 3</b> 从第 3 段到结尾</span></div>
+        <div><span class="dot"></span><span><b>跳过的段仍执行</b>以对齐画面状态，前序代码不能改</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>render command</span></div>
+        <div class="formula">manim <span class="x">-n 3,5</span> scene.py <span class="y">Scene</span></div>
+        <div class="rowlabel"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div></div>
+        <div class="seg">
+          <div class="skip">skip</div><div class="skip">skip</div>
+          <div class="keep">-n</div><div class="keep">3,5</div><div class="keep2">end</div>
+        </div>
+        <div class="rowlabel"><div>灰显</div><div>灰显</div><div>渲染</div><div>渲染</div><div>渲染</div></div>
+        <div style="height:20px"></div>
+      </div>
+      <div class="chip">✓ 只重渲要改的那几段，省下大把时间</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>把多段推导看成可挑选的渲染区间</b></div>
+    <div class="s2">RESUME RENDER · 237</div>
+  </div>
+</body>
+</html>

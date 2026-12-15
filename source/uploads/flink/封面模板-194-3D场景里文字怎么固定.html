@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 78% 14%,#4a2038 0%,#331628 44%,#1c0c16 100%);
+    color:#fff;position:relative}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#ff7eb6,#b98cff 45%,#7cb7ff 72%,#5eead4)}
+  .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28}
+  .g1{width:560px;height:560px;background:#d4568f;right:-140px;top:-180px}
+  .g2{width:460px;height:460px;background:#b98cff;right:360px;bottom:-210px}
+  .g3{width:360px;height:360px;background:#7cb7ff;left:560px;top:620px;opacity:.14}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(255,126,182,.6);
+    color:#ffc8e0;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#ffc8e0;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#ff7eb6}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#f2d8e6;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#ff7eb6;flex:none;box-shadow:0 0 0 6px rgba(255,126,182,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(8,12,28,.86);border:1px solid rgba(255,126,182,.3);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 24px;gap:11px;border-bottom:1px solid rgba(255,126,182,.3)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#ffc8e0;font-size:22px;font-family:Consolas,monospace}
+  .stage{height:380px;position:relative;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 70%)}
+  .chip{align-self:flex-start;background:rgba(255,126,182,.12);border:1px solid rgba(255,126,182,.3);color:#ffc8e0;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,126,182,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#ffa8d0}
+  .foot .s1 b{color:#eaf4ff}
+  .foot .s2{font-size:22px;color:#a8708a;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 相机与3D</span>
+      <div class="kicker">固定对象 · 屏幕坐标</div>
+      <h1>3D 里文字怎么<span class="l2">固定在屏幕上？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span>问题：普通文字会随相机一起转到背面</span></div>
+<div><span class="dot"></span><span>add_fixed_in_frame_mobjects 把文字钉在屏幕上</span></div>
+<div><span class="dot"></span><span>固定后仍可用 to_corner(UL) 做二维布局</span></div>
+<div><span class="dot"></span><span>坐标轴随便转，文字始终不动</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>fixed_in_frame.py</span></div>
+        <div class="stage">
+<svg width="100%" height="100%" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet">
+<path d="M280 90 L400 155 L400 285 L280 350 L160 285 L160 155 Z" fill="none" stroke="#a878c4" stroke-width="2" opacity=".6"/>
+<path d="M280 90 L280 220 L400 155 M280 220 L160 155 M280 220 L280 350" fill="none" stroke="#a878c4" stroke-width="1.5" opacity=".45"/>
+<rect x="35" y="35" width="250" height="56" rx="10" fill="rgba(255,126,182,.12)" stroke="#ff7eb6" stroke-width="2.5"/>
+<text x="160" y="71" fill="#ffc0dc" font-size="17" text-anchor="middle" font-family="monospace">固定文字（不随相机转）</text>
+<path d="M160 91 L160 130" stroke="#ff7eb6" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="280" y="372" fill="#c99ab0" font-size="14" text-anchor="middle" font-family="monospace">add_fixed_in_frame_mobjects · to_corner(UL)</text>
+</svg>
+        </div>
+      </div>
+      <div class="chip">✓ 文字钉在屏幕上，坐标轴怎么转都不动</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>让文字在旋转的三维场景里稳如磐石</b></div>
+    <div class="s2">FIXED IN FRAME · 194</div>
+  </div>
+</body>
+</html>

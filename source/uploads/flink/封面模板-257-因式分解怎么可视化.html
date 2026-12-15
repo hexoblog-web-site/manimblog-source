@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 15% 10%,#15224a 0%,#0b1330 45%,#070b1c 100%);
+    color:#fff;position:relative;
+  }
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;
+    background:linear-gradient(180deg,#5ee0c0,#425aef 60%,#7b5cff)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.26}
+  .g1{width:520px;height:520px;background:#5ee0c0;right:-120px;top:-160px}
+  .g2{width:420px;height:420px;background:#425aef;right:260px;bottom:-180px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(94,224,192,.6);
+    color:#9ef0dd;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#9fb0d8;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:96px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#5ee0c0}
+  h1 .l2{display:block;font-size:84px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:31px;line-height:1.4;color:#d7def5;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#5ee0c0;flex:none;
+    box-shadow:0 0 0 6px rgba(94,224,192,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(10,16,40,.82);border:1px solid rgba(120,150,220,.28);
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;
+    padding:0 24px;gap:11px;border-bottom:1px solid rgba(120,150,220,.2)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#8fa0c8;font-size:22px;font-family:Consolas,monospace}
+  .card .formula{padding:26px 30px 10px;font-family:Consolas,monospace;font-size:32px;color:#fff;text-align:center}
+  .card .formula .x{color:#5ee0c0}.card .formula .y{color:#9b8cff}.card .formula .z{color:#f5c86a}
+  .quad{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+    gap:6px;padding:12px 30px 26px;height:230px}
+  .quad div{border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-family:Consolas,monospace;font-size:26px;font-weight:700}
+  .quad .a{background:rgba(214,90,90,.28);border:2px solid #e07070;color:#ffb3b3}
+  .quad .b{background:rgba(90,170,110,.24);border:2px solid #6cc98a;color:#b6f0c6}
+  .quad .c{background:rgba(90,150,190,.26);border:2px solid #5fa8d8;color:#b3e0f7}
+  .quad .d{background:rgba(214,90,90,.28);border:2px solid #e07070;color:#ffb3b3}
+  .chip{align-self:flex-start;background:rgba(94,224,192,.12);border:1px solid rgba(94,224,192,.4);
+    color:#9ef0dd;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;
+    align-items:center;border-top:1px solid rgba(150,170,220,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#aab7dc}
+  .foot .s1 b{color:#e8edff}
+  .foot .s2{font-size:22px;color:#6b7aa5;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 基础元素</span>
+      <div class="kicker">SymPy × Manim · 可视化</div>
+      <h1>因式分解<span class="l2">怎么<span class="hl">可视化</span></span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>面积模型</b>把 x²+5x+6 拆成四块矩形，代数式立刻有了几何形状</span></div>
+        <div><span class="dot"></span><span><b>SymPy 推导</b>自动生成每块矩形的尺寸与坐标</span></div>
+        <div><span class="dot"></span><span><b>一类公式</b>，共用一套拼图生成器</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>area model</span></div>
+        <div class="formula"><span class="x">x²</span>+5x+6 = (<span class="y">x</span>+2)(<span class="z">x</span>+3)</div>
+        <div class="quad">
+          <div class="a">x²</div><div class="b">3x</div>
+          <div class="c">2x</div><div class="d">6</div>
+        </div>
+      </div>
+      <div class="chip">✓ 一个公式，自动拼出证明</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>因式分解的几何直观</b></div>
+    <div class="s2">VISUALIZE ALGEBRA · 257</div>
+  </div>
+</body>
+</html>

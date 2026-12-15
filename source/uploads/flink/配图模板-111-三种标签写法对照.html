@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1400px;height:800px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(150deg,#0b1020 0%,#0f1526 100%);color:#e6edf3;
+    padding:52px 62px;display:flex;flex-direction:column}
+  h1{font-size:34px;color:#fff;margin-bottom:10px}
+  .sub{font-size:17px;color:#8fa0c0;margin-bottom:28px}
+  .rows{margin-top:8px;display:flex;gap:20px;flex:1}
+  .card{flex:1;background:rgba(20,28,48,.9);border:1px solid #2a3552;border-radius:14px;
+    padding:24px;display:flex;flex-direction:column}
+  .card .n{font-size:15px;color:#79c0ff;font-family:Consolas,monospace;margin-bottom:12px}
+  .card h2{font-size:21px;color:#fff;margin-bottom:12px}
+  .card .code{background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:14px;margin-bottom:14px}
+  .card pre{font-family:Consolas,monospace;font-size:14px;line-height:1.7;color:#c9d1d9;white-space:pre-wrap}
+  .card .hl{color:#ffd93d}
+  .card p{font-size:15px;line-height:1.8;color:#c9d1d9}
+  .foot{margin-top:22px;padding:16px 20px;font-size:16px;color:#9fb0d0;text-align:center;
+    background:rgba(66,90,239,.12);border:1px solid rgba(66,90,239,.35);border-radius:12px}
+</style>
+</head>
+<body>
+  <h1>LabeledDot：label 参数支持三种内容</h1>
+  <div class="sub">字符串 / Text / MathTex · 半径按标签尺寸给 · Manim CE 0.22.1</div>
+  <div class="rows">
+    <div class="card"><span class="n">写法 1 · 最省事</span><h2>字符串</h2>
+      <div class="code"><pre><span class="hl">LabeledDot</span>("A", radius=0.45)</pre></div>
+      <p>适合单个字母或数字，内部按默认字体渲染，一行搞定。</p></div>
+    <div class="card"><span class="n">写法 2 · 中文</span><h2>Text 对象</h2>
+      <div class="code"><pre><span class="hl">LabeledDot</span>(
+  <span class="hl">Text</span>("点", font="STLiti"),
+  radius=0.5)</pre></div>
+      <p>要指定中文字体、字号时用；中文标签必须走这条。</p></div>
+    <div class="card"><span class="n">写法 3 · 公式</span><h2>MathTex 对象</h2>
+      <div class="code"><pre><span class="hl">LabeledDot</span>(
+  <span class="hl">MathTex</span>("x^2"),
+  radius=0.55)</pre></div>
+      <p>标签本身是数学公式时用，如坐标、平方、希腊字母。</p></div>
+  </div>
+  <div class="foot">radius 要按标签外接尺寸给：太小挤字，太大留白多</div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 14% 13%,#3d1836 0%,#2a1636 44%,#130a1e 100%);
+    color:#fff;position:relative;
+  }
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;
+    background:linear-gradient(180deg,#ff9ec4,#c79bff 40%,#6ee7d8 70%,#ffd36e)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.2}
+  .g1{width:480px;height:480px;background:#ff9ec4;right:-110px;top:-150px}
+  .g2{width:400px;height:400px;background:#6ee7d8;right:300px;bottom:-190px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(255,158,196,.6);
+    color:#ffc8de;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#c6a0be;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:88px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#ff9ec4}
+  h1 .l2{display:block;font-size:74px;margin-top:4px}
+  .bullets{margin-top:44px;display:flex;flex-direction:column;gap:28px}
+  .bullets div{font-size:29px;line-height:1.4;color:#e2ccdc;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#ff9ec4;flex:none;
+    box-shadow:0 0 0 6px rgba(255,158,196,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(26,10,28,.82);border:1px solid rgba(220,160,200,.28);
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;
+    padding:0 24px;gap:11px;border-bottom:1px solid rgba(220,160,200,.2)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#dbb6cf;font-size:22px;font-family:Consolas,monospace}
+  .illus{display:flex;align-items:center;justify-content:space-around;padding:26px 20px 20px;height:200px}
+  /* 艾宾浩斯同心圆 */
+  .ebbing{position:relative;width:170px;height:170px}
+  .ebbing .c{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%}
+  .ebbing .c1{width:150px;height:150px;border:9px solid #6ee7d8;background:#fff}
+  .ebbing .c2{width:74px;height:74px;border:9px solid #ffd36e;background:#fff}
+  /* 穆勒莱尔箭头 */
+  .muller{display:flex;flex-direction:column;gap:26px}
+  .muller .row{display:flex;align-items:center;gap:6px}
+  .muller .ln{width:110px;height:3px;background:#fff;position:relative}
+  .muller .ln::before,.muller .ln::after{content:"";position:absolute;top:-6px;width:14px;height:14px;
+    border-top:3px solid #ff9ec4;border-left:3px solid #ff9ec4}
+  .muller .ln::before{left:0;transform:rotate(-45deg)}
+  .muller .ln::after{right:0;transform:rotate(135deg)}
+  .muller .row.out .ln::before{transform:rotate(45deg)}
+  .muller .row.out .ln::after{transform:rotate(-135deg)}
+  .card .cap{display:flex;gap:0;border-top:1px solid rgba(220,160,200,.18)}
+  .card .cap div{flex:1;text-align:center;padding:12px 0;font-size:19px;color:#c9a8be}
+  .card .cap div:first-child{border-right:1px solid rgba(220,160,200,.18)}
+  .chip{align-self:flex-start;background:rgba(255,158,196,.12);border:1px solid rgba(255,158,196,.4);
+    color:#ffc8de;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;
+    align-items:center;border-top:1px solid rgba(220,180,210,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#bd9fb4}
+  .foot .s1 b{color:#f7e2ef}
+  .foot .s2{font-size:22px;color:#9a7c91;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 基础元素</span>
+      <div class="kicker">视觉心理学 · 入门</div>
+      <h1>知觉错觉图<span class="l2">怎么<span class="hl">复现</span>？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>眼见不一定为实</b>，大脑在做"最佳猜测"</span></div>
+        <div><span class="dot"></span><span><b>3 种静态错觉</b>：色彩对比、周边漂移、透视推断</span></div>
+        <div><span class="dot"></span><span><b>2 种动态错觉</b>：用 Manim 让箭头转起来、错觉更强烈</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>illusion.py</span></div>
+        <div class="illus">
+          <div class="ebbing"><div class="c c1"></div><div class="c c2"></div></div>
+          <div class="muller">
+            <div class="row"><div class="ln"></div></div>
+            <div class="row out"><div class="ln"></div></div>
+          </div>
+        </div>
+        <div class="cap"><div>艾宾浩斯 · 大小错觉</div><div>穆勒-莱尔 · 长度错觉</div></div>
+      </div>
+      <div class="chip">✓ 眼见的错，用代码还原给你看</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>用几何图形欺骗你的眼睛</b></div>
+    <div class="s2">ILLUSION · 238</div>
+  </div>
+</body>
+</html>

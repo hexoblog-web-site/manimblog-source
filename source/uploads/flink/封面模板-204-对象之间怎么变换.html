@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 78% 14%,#7a2a20 0%,#4d1e18 44%,#26100d 100%);
+    color:#fff;position:relative}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#ff9a76,#ffd166 40%,#5eead4 68%,#c4b5fd)}
+  .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28}
+  .g1{width:560px;height:560px;background:#ff9a76;right:-140px;top:-180px}
+  .g2{width:460px;height:460px;background:#ffd166;right:360px;bottom:-210px}
+  .g3{width:360px;height:360px;background:#5eead4;left:560px;top:620px;opacity:.14}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(255,154,118,.6);
+    color:#ffd6c7;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#ffd6c7;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#ff9a76}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#f6ddd4;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#ff9a76;flex:none;box-shadow:0 0 0 6px rgba(255,154,118,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(8,12,28,.86);border:1px solid rgba(255,170,140,.3);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 24px;gap:11px;border-bottom:1px solid rgba(255,170,140,.3)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#ffd6c7;font-size:22px;font-family:Consolas,monospace}
+  .stage{height:380px;position:relative;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 70%)}
+  .chip{align-self:flex-start;background:rgba(255,154,118,.12);border:1px solid rgba(255,170,140,.3);color:#ffd6c7;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,170,140,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#ffb99e}
+  .foot .s1 b{color:#eaf4ff}
+  .foot .s2{font-size:22px;color:#a87c6c;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 动画与特效</span>
+      <div class="kicker">对象变换 · 四兄弟对比</div>
+      <h1>对象之间怎么<span class="l2">变换？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>Transform</b>：A 直接平滑变成 B</span></div>
+<div><span class="dot"></span><span><b>TransformFromCopy</b>：复制副本去变，A 留在原地</span></div>
+<div><span class="dot"></span><span><b>ReplacementTransform</b>：B 顶替 A，A 被移除</span></div>
+<div><span class="dot"></span><span><b>Restore</b>：save_state 后一键回到初始状态</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>transform_examples.py</span></div>
+        <div class="stage">
+<svg width="100%" height="100%" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet">
+<!-- 变换时间轴 -->
+<line x1="40" y1="196" x2="520" y2="196" stroke="#ff9a76" stroke-width="2" stroke-dasharray="7 6"/>
+<!-- 正方形 A -->
+<rect x="52" y="146" width="100" height="100" rx="6" fill="rgba(96,165,250,.16)" stroke="#7cb7ff" stroke-width="3"/>
+<text x="102" y="272" fill="#a9cfff" font-size="18" text-anchor="middle" font-family="monospace">A 方形</text>
+<!-- 箭头 Transform -->
+<path d="M160 196 l40 0" stroke="#ffd166" stroke-width="3"/><polygon points="204,196 194,190 194,202" fill="#ffd166"/>
+<!-- 圆 B -->
+<circle cx="264" cy="196" r="50" fill="rgba(251,113,133,.16)" stroke="#ff8fa3" stroke-width="3"/>
+<text x="264" y="272" fill="#ffb3c1" font-size="18" text-anchor="middle" font-family="monospace">B 圆</text>
+<!-- 箭头 TransformFromCopy -->
+<path d="M322 196 l40 0" stroke="#ffd166" stroke-width="3"/><polygon points="366,196 356,190 356,202" fill="#ffd166"/>
+<!-- 三角 C -->
+<polygon points="420,150 466,236 374,236" fill="rgba(52,211,153,.16)" stroke="#5eead4" stroke-width="3"/>
+<text x="420" y="272" fill="#8ff0dc" font-size="18" text-anchor="middle" font-family="monospace">C 三角</text>
+<!-- Restore 回环箭头 -->
+<path d="M420 150 C 420 84, 100 84, 102 146" fill="none" stroke="#c4b5fd" stroke-width="3" stroke-dasharray="6 5"/>
+<polygon points="102,150 96,138 108,138" fill="#c4b5fd"/>
+<text x="262" y="62" fill="#d8cfff" font-size="17" text-anchor="middle" font-family="monospace">save_state → Restore 归位</text>
+<!-- 顶部标签 -->
+<text x="102" y="40" fill="#ff9a76" font-size="16" text-anchor="middle" font-family="monospace">start</text>
+<text x="420" y="330" fill="#c4b5fd" font-size="16" text-anchor="middle" font-family="monospace">target</text>
+<text x="280" y="366" fill="#a8887a" font-size="15" text-anchor="middle" font-family="monospace">Transform · TransformFromCopy · ReplacementTransform · Restore</text>
+</svg>
+        </div>
+      </div>
+      <div class="chip">✓ 变形 / 复制 / 替换 / 还原，四种变换一次讲清</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>让对象在形态之间自然流动</b></div>
+    <div class="s2">TRANSFORM · 204</div>
+  </div>
+</body>
+</html>

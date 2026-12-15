@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 12% 12%,#15224a 0%,#0b1330 48%,#070b1c 100%);
+    color:#fff;position:relative;
+  }
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;
+    background:linear-gradient(180deg,#5ee0c0,#425aef 60%,#7b5cff)}
+  .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.24}
+  .g1{width:520px;height:520px;background:#425aef;right:-120px;top:-160px}
+  .g2{width:420px;height:420px;background:#5ee0c0;right:280px;bottom:-180px}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(94,224,192,.6);
+    color:#9ef0dd;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#9fb0d8;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .l2{color:#f5c86a;display:block}
+  h1 .l3{display:block;font-size:86px;margin-top:4px}
+  h1 .hl{color:#7b8cff}
+  .rule{width:90px;height:6px;border-radius:3px;background:#5ee0c0;margin:26px 0 30px}
+  .bullets{display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#d7def5;display:flex;align-items:center;gap:16px}
+  .bullets .dot{width:11px;height:11px;border-radius:50%;background:#5ee0c0;flex:none}
+  .bullets b{color:#fff;font-weight:700}
+  .bullets .em{color:#f5c86a;font-weight:700}
+  .right{width:640px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(10,16,40,.82);border:1px solid rgba(120,150,220,.28);
+    border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card .hd{height:58px;background:rgba(255,255,255,.05);display:flex;align-items:center;
+    padding:0 24px;gap:11px;border-bottom:1px solid rgba(120,150,220,.2)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#8fa0c8;font-size:22px;font-family:Consolas,monospace}
+  .code{padding:26px 30px;font-family:Consolas,monospace;font-size:27px;line-height:1.65;color:#e6ecff}
+  .code .kw{color:#ff7b9c}.code .fn{color:#7fd8ff}.code .st{color:#f5c86a}.code .cm{color:#6b7aa5}
+  .code .rs{color:#5ee0c0}
+  .chip{align-self:flex-start;background:rgba(94,224,192,.12);border:1px solid rgba(94,224,192,.4);
+    color:#9ef0dd;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;
+    align-items:center;border-top:1px solid rgba(150,170,220,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#aab7dc}
+  .foot .s1 b{color:#e8edff}
+  .foot .s2{font-size:22px;color:#6b7aa5;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 版本特性</span>
+      <div class="kicker">更快的渲染 · 更简的排版</div>
+      <h1>ManimCE<span class="l2">v0.21.0</span><span class="l3">新特性<span class="hl">怎么用?</span></span></h1>
+      <div class="rule"></div>
+      <div class="bullets">
+        <div><span class="dot"></span><span><b>Typst 排版</b> 文本与公式直接编译成 SVG，无需 LaTeX 也能出公式</span></div>
+        <div><span class="dot"></span><span><b>Cairo 渲染</b> 常见场景提速 <span class="em">2.2 倍</span></span></div>
+        <div><span class="dot"></span><span><b>并行编码</b> + NumPy 哈希 <span class="em">94%–98%</span></span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>typst_demo.py</span></div>
+        <div class="code">
+          <div><span class="kw">from</span> manim <span class="kw">import</span> *</div>
+          <div>t = <span class="fn">Typst</span>(<span class="st">"Hello, Typst!"</span>)</div>
+          <div>m = <span class="fn">Typst</span>(<span class="st">"$ a^2+b^2=c^2 $"</span>)</div>
+          <div><span class="cm"># 无需 TeX 环境</span></div>
+          <div><span class="rs">→ a² + b² = c²</span></div>
+        </div>
+      </div>
+      <div class="chip">✓ 文本 / 公式直接编译为 SVG</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>性能与能力并重</b> · 附破坏性变更迁移指南</div>
+    <div class="s2">RELEASE · 2026.08.10</div>
+  </div>
+</body>
+</html>

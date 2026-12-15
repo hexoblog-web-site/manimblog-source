@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    background:radial-gradient(ellipse at 78% 14%,#1c2c5c 0%,#131e3d 44%,#090f21 100%);
+    color:#fff;position:relative}
+  .bar{position:absolute;left:0;top:0;width:14px;height:100%;background:linear-gradient(180deg,#8fa8ff,#5eead4 45%,#ff8fa3 72%,#ffd166)}
+  .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.28}
+  .g1{width:560px;height:560px;background:#6d8cff;right:-140px;top:-180px}
+  .g2{width:460px;height:460px;background:#5eead4;right:360px;bottom:-210px}
+  .g3{width:360px;height:360px;background:#ff8fa3;left:560px;top:620px;opacity:.14}
+  .wrap{position:relative;padding:56px 124px 196px;width:100%;height:100%;display:flex;gap:64px}
+  .left{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;border:1.5px solid rgba(143,168,255,.6);
+    color:#c4d0ff;border-radius:40px;padding:10px 26px;font-size:26px;letter-spacing:1px;margin-bottom:34px}
+  .kicker{font-size:34px;color:#c4d0ff;font-weight:300;letter-spacing:3px;margin-bottom:6px}
+  h1{font-size:92px;line-height:1.16;font-weight:800;letter-spacing:-2px}
+  h1 .hl{color:#8fa8ff}
+  h1 .l2{display:block;font-size:78px;margin-top:4px}
+  .bullets{margin-top:48px;display:flex;flex-direction:column;gap:32px}
+  .bullets div{font-size:30px;line-height:1.4;color:#d6deff;display:flex;align-items:center;gap:18px}
+  .bullets .dot{width:12px;height:12px;border-radius:50%;background:#8fa8ff;flex:none;box-shadow:0 0 0 6px rgba(143,168,255,.15)}
+  .bullets b{color:#fff;font-weight:700}
+  .right{width:620px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+  .card{background:rgba(8,12,28,.86);border:1px solid rgba(143,168,255,.3);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card .hd{height:56px;background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 24px;gap:11px;border-bottom:1px solid rgba(143,168,255,.3)}
+  .card .hd i{width:15px;height:15px;border-radius:50%;display:block}
+  .card .hd .r{background:#ff5f57}.card .hd .y{background:#febc2e}.card .hd .g{background:#28c840}
+  .card .hd span{margin-left:14px;color:#c4d0ff;font-size:22px;font-family:Consolas,monospace}
+  .stage{height:380px;position:relative;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.04),transparent 70%)}
+  .chip{align-self:flex-start;background:rgba(143,168,255,.12);border:1px solid rgba(143,168,255,.3);color:#c4d0ff;border-radius:12px;padding:12px 24px;font-size:24px}
+  .foot{position:absolute;left:124px;right:124px;bottom:118px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(143,168,255,.2);padding-top:22px}
+  .foot .s1{font-size:26px;color:#a9baff}
+  .foot .s1 b{color:#eaf4ff}
+  .foot .s2{font-size:22px;color:#6a7ca0;letter-spacing:2px}
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="wrap">
+    <div class="left">
+      <span class="tag">MANIM 边学边做 · 相机与3D</span>
+      <div class="kicker">ThreeDScene · 入门</div>
+      <h1>三维动画怎么<span class="l2">设计？</span></h1>
+      <div class="bullets">
+        <div><span class="dot"></span><span>ThreeDScene：在三维坐标系里摆放对象</span></div>
+<div><span class="dot"></span><span>set_camera_orientation(phi, theta) 定视角</span></div>
+<div><span class="dot"></span><span>旋转立方体 / 固定文本 / 相机视角 / 固定方向</span></div>
+<div><span class="dot"></span><span>4 个官方示例逐个拆解</span></div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="card">
+        <div class="hd"><i class="r"></i><i class="y"></i><i class="g"></i><span>three_d_examples.py</span></div>
+        <div class="stage">
+<svg width="100%" height="100%" viewBox="0 0 560 380" preserveAspectRatio="xMidYMid meet">
+<path d="M280 60 L400 125 L400 255 L280 320 L160 255 L160 125 Z" fill="rgba(109,140,255,.15)" stroke="#8fa8ff" stroke-width="3"/>
+<path d="M280 60 L280 190 L400 125 M280 190 L160 125 M280 190 L280 320" fill="none" stroke="#8fa8ff" stroke-width="2" opacity=".7"/>
+<g fill="#c4d0ff" font-size="15" font-family="monospace">
+<text x="392" y="95">x</text><text x="120" y="130">y</text><text x="292" y="340">z</text>
+</g>
+<rect x="40" y="40" width="130" height="42" rx="8" fill="rgba(94,234,212,.1)" stroke="#5eead4" stroke-width="2"/>
+<text x="105" y="68" fill="#8ff0dc" font-size="15" text-anchor="middle" font-family="monospace">ThreeDScene</text>
+<text x="280" y="365" fill="#8fa8ff" font-size="14" text-anchor="middle" font-family="monospace">立方体 · 文本 · 相机视角 · 固定方向</text>
+</svg>
+        </div>
+      </div>
+      <div class="chip">✓ 一个三维场景，四种常用视角技巧</div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="s1">Manim Community Edition · <b>把平面动画扩展到三维空间</b></div>
+    <div class="s2">3D SCENE · 199</div>
+  </div>
+</body>
+</html>
