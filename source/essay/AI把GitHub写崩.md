@@ -1,7 +1,7 @@
 ---
 title: AI 把 GitHub 写崩了
 date: 2026-12-06 11:02:00
-layout: moment
+layout: essay_item
 kind: 乐
 place: GitHub / AWS
 mood: 荒诞

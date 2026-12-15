@@ -1,7 +1,7 @@
 ---
 title: 半个互联网 502 的那个下午
 date: 2026-12-06 11:04:00
-layout: moment
+layout: essay_item
 kind: 乐
 place: 全球骨干网
 mood: 离谱

@@ -1,7 +1,7 @@
 ---
 title: 9 秒，把小公司五年的数据删干净了
 date: 2026-12-06 11:10:00
-layout: moment
+layout: essay_item
 kind: 乐
 place: 美国·加州
 mood: 麻了

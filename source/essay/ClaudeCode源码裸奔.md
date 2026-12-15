@@ -1,7 +1,7 @@
 ---
 title: 51 万行代码裸奔，还顺手举报了 8000 个仓库
 date: 2026-12-06 11:09:00
-layout: moment
+layout: essay_item
 kind: 乐
 place: npm 仓库
 mood: 荒诞

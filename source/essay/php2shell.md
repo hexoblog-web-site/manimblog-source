@@ -1,7 +1,7 @@
 ---
 title: PHP 又出 RCE，代号 php2shell
 date: 2026-12-06 11:01:00
-layout: moment
+layout: essay_item
 kind: 乐
 place: PHP 内核
 mood: 熟悉的味道
