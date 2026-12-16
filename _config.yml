@@ -182,8 +182,6 @@ robotstxt:
    useragent: "*"
    disallow: 
      - /anzhiyu/ 
-     - /js/ 
-     - /css/ 
      - /img/ 
      - /medias/ 
    allow: 
@@ -198,7 +196,6 @@ robotstxt:
    sitemap: 
      - /sitemap.xml 
      - /baidusitemap.xml 
-     - /atom.xml
 
 # RSS源feed文件配置 
 feed:

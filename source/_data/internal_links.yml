@@ -1,0 +1,73 @@
+# 正文内链词典：文章正文里首次出现这些术语时，自动链接到对应教程。
+# - target 是站内文章路径（permalink: articles/:abbrlink.html）
+# - terms 是匹配词，按顺序匹配，命中第一个即止
+# - 每条链接每篇文章最多插入一次；同一目标已存在正文链接时跳过
+# - 只在正文普通文本节点插入，代码块 / 行内代码 / 标题 / 已有链接内不会动
+# - 一篇文章最多插入 max_links 条，按下面的顺序优先
+
+max_links: 4
+
+links:
+  - target: /articles/366c7f7f.html
+    title: Manim安装教程：Windows 下 Python 与 LaTeX 环境配置
+    terms: [Manim安装, 安装Manim, 安装教程]
+
+  - target: /articles/58d6a60f.html
+    title: Manim单行公式排版MathTex用法
+    terms: [MathTex]
+
+  - target: /articles/04acea5d.html
+    title: Manim入门第一个场景Scene怎么写
+    terms: [Scene]
+
+  - target: /articles/35761796.html
+    title: Manim动态变量显示ValueTracker用法
+    terms: [ValueTracker]
+
+  - target: /articles/a4ed18ea.html
+    title: Manim动画联动教程updater与AnimationGroup用法
+    terms: [updater, add_updater]
+
+  - target: /articles/8cab512d.html
+    title: Manim中always_redraw实时重绘教程
+    terms: [always_redraw]
+
+  - target: /articles/95725171.html
+    title: Manim坐标系绘制Axes与NumberPlane教程
+    terms: [NumberPlane, Axes, 坐标系]
+
+  - target: /articles/0b564a69.html
+    title: Manim中Transform与ReplacementTransform区别
+    terms: [ReplacementTransform, Transform]
+
+  - target: /articles/41af2ec9.html
+    title: Manim表格Table绘制教程
+    terms: [Table, 表格]
+
+  - target: /articles/61a34b0e.html
+    title: Manim相机控制MovingCameraScene教程
+    terms: [MovingCameraScene, 相机]
+
+  - target: /articles/e9cab678.html
+    title: Manim小球运动轨迹TracedPath用法
+    terms: [TracedPath]
+
+  - target: /articles/095219d1.html
+    title: Manim临时配置tempconfig用法
+    terms: [tempconfig, 临时配置]
+
+  - target: /articles/695a3816.html
+    title: Manim打字机效果文字逐字出现
+    terms: [打字机效果]
+
+  - target: /articles/06293963.html
+    title: Manim导出GIF与图片方法
+    terms: [导出GIF]
+
+  - target: /articles/39924d1d.html
+    title: Manim中LaTeX公式写进动画方法
+    terms: [LaTeX公式]
+
+  - target: /articles/65bd1cfa.html
+    title: Manim中文文本排版方法
+    terms: [中文文本排版]
