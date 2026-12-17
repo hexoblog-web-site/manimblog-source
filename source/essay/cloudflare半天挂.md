@@ -6,6 +6,7 @@ kind: 乐
 place: 全球骨干网
 mood: 离谱
 cover: /uploads/litimg/2026/1206/20261206110400001.jpg
+abbrlink: f0b15dcc
 ---
 
 2025 年 11 月 18 日，UTC 时间 11:20，很多人打开 X、ChatGPT、Canva、Spotify，看到的都是同一个页面：Cloudflare 的错误页。

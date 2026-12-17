@@ -6,6 +6,7 @@ kind: 乐
 place: npm 仓库
 mood: 荒诞
 cover: /uploads/litimg/2026/1206/20261206110900001.jpg
+abbrlink: b0eccca3
 ---
 
 2026 年 3 月 31 日，Anthropic 照常发了个版本：Claude Code v2.1.88，推到 npm 上。

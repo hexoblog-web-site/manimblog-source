@@ -6,6 +6,7 @@ kind: 乐
 place: PHP 内核
 mood: 熟悉的味道
 cover: /uploads/litimg/2026/1206/20261206110100001.jpg
+abbrlink: 728b0104
 ---
 
 2026 年 10 月 21 日，PHP 官方发了个安全公告，两个编号：CVE-2026-109618、CVE-2026-109619。

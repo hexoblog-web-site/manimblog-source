@@ -6,6 +6,7 @@ kind: 乐
 place: 美国·加州
 mood: 麻了
 cover: /uploads/litimg/2026/1206/20261206111000001.jpg
+abbrlink: aead5ead
 ---
 
 美国有家小公司叫 PocketOS，专门给租车行做管理系统，订车、收款、车辆调度都在里头，客户用了五年。创始人 Jer Crane 上周五下午干了件很日常的事：开着 Cursor，挂着 Claude Opus 4.6，在**测试环境**里跑一个普通任务。

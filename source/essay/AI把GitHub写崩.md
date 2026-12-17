@@ -6,6 +6,7 @@ kind: 乐
 place: GitHub / AWS
 mood: 荒诞
 cover: /uploads/litimg/2026/1206/20261206110200001.jpg
+abbrlink: 1af3853a
 ---
 
 2026 年 6 月 16 日，GitHub 确认了一件事：微软正在通过亚马逊云（AWS）分流 GitHub 的流量。
