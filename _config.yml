@@ -163,7 +163,7 @@ hexo_safego:
   apply_containers:  # 容器 ID 列表，如果为空则匹配整个 body
     - '#article-container'
   domain_whitelist:  # 域名白名单列表，包含白名单中的域名的链接将被忽略
-    - 'www.laoblog.dpdns.org'
+    - 'www.manimblog.cn'
   apply_pages:  # 生效页面路径列表，只有在这些页面上才会对链接进行处理
     - '/articles/'
   avatar: /img/64496e511b09c.jpg  # 头像图片链接
