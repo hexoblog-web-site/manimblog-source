@@ -4,5 +4,5 @@ description: 给 Manim边学边做 留言：可以在这里提问 Manim 教程�
 layout: message
 aside: false
 date: 2026-12-05 19:45:00
-comments: false
+comments: true
 ---
