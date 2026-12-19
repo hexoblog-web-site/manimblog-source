@@ -4,12 +4,12 @@
 
 # Site
 title: 'Manim边学边做'
-subtitle: ''
+subtitle: '记录生活、理财与折腾'
 description: 'Manim边学边做是一套 Manim 中文动画教程，用 Python 把数学画成动画。从环境搭建、Scene 与 Mobject、文字与 LaTeX 公式、updater 联动，到函数曲线、几何变换与三维相机，逐篇讲透一个具体问题；每篇配可运行的 Python 源码、演示视频和封面图，跟着做就能复现。'
 keywords: 'Manim,Manim教程,Manim中文教程,ManimCE,Manim边学边做,Python数学动画,数学可视化,数学动画制作,LaTeX公式动画,几何动画,函数图像动画,updater,Manim源码,Manim视频教程'
 author: '数学动画引擎'
-# 站点头像：此处的值优先于主题 _config.yml 的 avatar / author_card.avatar。
-# 全站只有这一处来源（导航、侧栏、文章页、中控台、SEO/JSON-LD 都读它）。
+# 站点头像：全站唯一来源（导航、侧栏作者卡、文章页、中控台、SEO/JSON-LD 都读它）。
+# 主题 _config.yml 不再提供头像设置。
 avatar: /images/avatar.jpg
 # 站点标识：导航站名、明/暗站标、站点图标。
 # 全站唯一来源（导航、SEO、favicon 都读这里），主题 _config.yml 同名项只做兜底。
