@@ -40,7 +40,7 @@
     "hexo-util": "^4.0.0",
     "hexo-wordcount": "^6.0.1",
     "jpeg-js": "^0.4.4",
-    "js-yaml": "^5.5.1",
+    "js-yaml": "^5.6.1",
     "katex": "^0.19.1",
     "pngjs": "^7.0.0",
     "qrcode": "^1.5.4"
